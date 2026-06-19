@@ -7,6 +7,12 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Shop from './pages/Shop';
 import ProductDetail from './pages/ProductDetail';
+import Blog from './pages/Blog';
+import BlogDetail from './pages/BlogDetail';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import Login from './pages/Login';
+import Register from './pages/Register';
 
 // Bố cục chung: Header trên cùng, nội dung ở giữa, Footer dưới cùng
 function Layout() {
@@ -42,6 +48,12 @@ function App() {
                             <Route path="/" element={<Home />} />
                             <Route path="/shop" element={<Shop />} />
                             <Route path="/product/:id" element={<ProductDetail />} />
+                            <Route path="/blog" element={<Blog />} />
+                            <Route path="/blog/:id" element={<BlogDetail />} />
+                            <Route path="/cart" element={<Cart />} />
+                            <Route path="/checkout" element={<Checkout />} />
+                            <Route path="/login" element={<Login />} />
+                            <Route path="/register" element={<Register />} />
                             <Route path="*" element={<ComingSoon />} />
                         </Route>
                     </Routes>
