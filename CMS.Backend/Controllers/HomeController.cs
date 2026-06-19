@@ -15,7 +15,9 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        return View();
+        // Trang gốc điều hướng vào khu quản trị (DashboardController có [Authorize]
+        // nên sẽ tự chuyển sang trang Login nếu chưa đăng nhập)
+        return RedirectToAction("Index", "Dashboard");
     }
 
     public IActionResult Privacy()
