@@ -1,67 +1,173 @@
 @{
-    var fullName = User.FindFirst("FullName")?.Value ?? User.Identity?.Name;
+    var fullName = User.FindFirst("FullName")?.Value ?? User.Identity?.Name ?? "Người dùng";
     var role = User.IsInRole("Admin") ? "Quản trị viên" : "Biên tập viên";
+    var initials = string.Concat((fullName).Split(' ', StringSplitOptions.RemoveEmptyEntries).TakeLast(2).Select(s => s[0])).ToUpper();
+    var current = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    Func<string, string> nav = (ctrl) => current == ctrl
+        ? "tw-bg-blue-600 tw-text-white tw-shadow"
+        : "tw-text-gray-300 hover:tw-bg-gray-700/60 hover:tw-text-white";
 }
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - AutoCare Admin</title>
+    <title>@ViewData["Title"] · AutoCare Admin</title>
+
+    @* Bootstrap giữ lại cho các trang CRUD; Tailwind (prefix tw-) cho shell + dashboard *@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            prefix: 'tw-',
+            darkMode: 'class',
+            corePlugins: { preflight: false }, // không reset để Bootstrap (trang CRUD) còn hoạt động
+            theme: { extend: { fontFamily: { sans: ['Segoe UI', 'system-ui', 'sans-serif'] } } }
+        };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
-        body { background: #f4f6f9; }
-        .ac-sidebar { width: 250px; min-height: 100vh; background: #1f2d3d; color: #c2c7d0; position: fixed; }
-        .ac-sidebar .brand { color: #fff; font-weight: 700; padding: 18px 20px; font-size: 18px; border-bottom: 1px solid #2c3b4e; }
-        .ac-sidebar a { color: #c2c7d0; display: block; padding: 11px 20px; text-decoration: none; border-left: 3px solid transparent; }
-        .ac-sidebar a:hover, .ac-sidebar a.active { background: #2c3b4e; color: #fff; border-left-color: #007bff; }
-        .ac-sidebar a i { width: 22px; }
-        .ac-content { margin-left: 250px; padding: 20px 28px; }
-        .ac-topbar { background: #fff; padding: 10px 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 20px; }
+        [x-cloak] { display: none !important; }
+        /* Bù lại vài reset bị tắt preflight cho đẹp trong vùng Tailwind */
+        .tw-scope * { box-sizing: border-box; }
     </style>
 </head>
 <body>
-    <nav class="ac-sidebar">
-        <div class="brand"><i class="fas fa-car-side"></i> AutoCare CMS</div>
-        <a asp-controller="Dashboard" asp-action="Index"><i class="fas fa-gauge"></i> Tổng quan</a>
-        <a asp-controller="Category" asp-action="Index"><i class="fas fa-folder"></i> Danh mục blog</a>
-        <a asp-controller="Post" asp-action="Index"><i class="fas fa-newspaper"></i> Bài viết</a>
-        <a asp-controller="CategoryProduct" asp-action="Index"><i class="fas fa-tags"></i> Ngành hàng</a>
-        <a asp-controller="Product" asp-action="Index"><i class="fas fa-box"></i> Sản phẩm</a>
-        <a asp-controller="Customer" asp-action="Index"><i class="fas fa-users"></i> Khách hàng</a>
-        <a asp-controller="Order" asp-action="Index"><i class="fas fa-receipt"></i> Đơn hàng</a>
-        @if (User.IsInRole("Admin"))
-        {
-            <a asp-controller="User" asp-action="Index"><i class="fas fa-user-shield"></i> Tài khoản quản trị</a>
-        }
-    </nav>
+<div class="tw-scope" x-data="adminShell()" :class="{ 'dark': dark }">
+<div class="tw-min-h-screen tw-bg-gray-100 dark:tw-bg-gray-900 tw-text-gray-800 dark:tw-text-gray-100 tw-transition-colors">
 
-    <div class="ac-content">
-        <div class="ac-topbar d-flex justify-content-between align-items-center">
-            <h5 class="m-0 text-dark">@ViewData["Title"]</h5>
-            <div class="d-flex align-items-center">
-                <span class="text-muted me-3"><i class="fas fa-user-circle"></i> @fullName <span class="badge bg-secondary">@role</span></span>
-                <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
-                    @Html.AntiForgeryToken()
-                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
-                </form>
-            </div>
+    @* ===== SIDEBAR ===== *@
+    <aside class="tw-fixed tw-inset-y-0 tw-left-0 tw-z-40 tw-w-64 tw-bg-gray-900 tw-text-gray-200 tw-flex tw-flex-col tw-transition-transform tw-duration-200 lg:tw-translate-x-0"
+           :class="sidebarOpen ? 'tw-translate-x-0' : '-tw-translate-x-full'">
+        <div class="tw-flex tw-items-center tw-gap-2 tw-px-5 tw-h-16 tw-border-b tw-border-gray-800">
+            <i class="fas fa-car-side tw-text-blue-500 tw-text-xl"></i>
+            <span class="tw-font-bold tw-text-lg tw-text-white">AutoCare CMS</span>
         </div>
+        <nav class="tw-flex-1 tw-overflow-y-auto tw-px-3 tw-py-4 tw-space-y-1 tw-text-sm">
+            <a asp-controller="Dashboard" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("Dashboard")">
+                <i class="fas fa-gauge-high tw-w-5 tw-text-center"></i> Tổng quan</a>
 
-        @if (TempData["Success"] != null)
-        {
-            <div class="alert alert-success alert-dismissible fade show">@TempData["Success"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-        }
-        @if (TempData["Error"] != null)
-        {
-            <div class="alert alert-danger alert-dismissible fade show">@TempData["Error"]<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-        }
+            <p class="tw-px-3 tw-pt-4 tw-pb-1 tw-text-xs tw-uppercase tw-tracking-wider tw-text-gray-500">Bán hàng</p>
+            <a asp-controller="Product" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("Product")">
+                <i class="fas fa-box tw-w-5 tw-text-center"></i> Sản phẩm</a>
+            <a asp-controller="CategoryProduct" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("CategoryProduct")">
+                <i class="fas fa-tags tw-w-5 tw-text-center"></i> Ngành hàng</a>
+            <a asp-controller="Order" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("Order")">
+                <i class="fas fa-receipt tw-w-5 tw-text-center"></i> Đơn hàng</a>
+            <a asp-controller="Customer" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("Customer")">
+                <i class="fas fa-users tw-w-5 tw-text-center"></i> Khách hàng</a>
 
-        @RenderBody()
+            <p class="tw-px-3 tw-pt-4 tw-pb-1 tw-text-xs tw-uppercase tw-tracking-wider tw-text-gray-500">Nội dung</p>
+            <a asp-controller="Post" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("Post")">
+                <i class="fas fa-newspaper tw-w-5 tw-text-center"></i> Bài viết</a>
+            <a asp-controller="Category" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("Category")">
+                <i class="fas fa-folder tw-w-5 tw-text-center"></i> Danh mục blog</a>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <p class="tw-px-3 tw-pt-4 tw-pb-1 tw-text-xs tw-uppercase tw-tracking-wider tw-text-gray-500">Hệ thống</p>
+                <a asp-controller="User" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("User")">
+                    <i class="fas fa-user-shield tw-w-5 tw-text-center"></i> Tài khoản quản trị</a>
+            }
+        </nav>
+        <div class="tw-px-4 tw-py-3 tw-border-t tw-border-gray-800 tw-text-xs tw-text-gray-500">v1.0 · ThanhVUcms.AutoCare</div>
+    </aside>
+
+    @* Lớp phủ khi mở sidebar trên mobile *@
+    <div x-show="sidebarOpen" x-cloak @@click="sidebarOpen=false" class="tw-fixed tw-inset-0 tw-z-30 tw-bg-black/50 lg:tw-hidden"></div>
+
+    @* ===== KHU NỘI DUNG ===== *@
+    <div class="lg:tw-pl-64 tw-flex tw-flex-col tw-min-h-screen">
+
+        @* ===== HEADER ===== *@
+        <header class="tw-sticky tw-top-0 tw-z-20 tw-h-16 tw-bg-white/90 dark:tw-bg-gray-800/90 tw-backdrop-blur tw-border-b dark:tw-border-gray-700 tw-flex tw-items-center tw-gap-3 tw-px-4">
+            <button @@click="sidebarOpen=true" class="lg:tw-hidden tw-text-gray-500 hover:tw-text-blue-600 tw-text-xl"><i class="fas fa-bars"></i></button>
+
+            <div class="tw-relative tw-flex-1 tw-max-w-md tw-hidden sm:tw-block">
+                <i class="fas fa-search tw-absolute tw-left-3 tw-top-1/2 -tw-translate-y-1/2 tw-text-gray-400 tw-text-sm"></i>
+                <input type="text" placeholder="Tìm kiếm..." onkeydown="if(event.key==='Enter'){window.location='/Product?keyword='+encodeURIComponent(this.value)}"
+                       class="tw-w-full tw-pl-9 tw-pr-3 tw-py-2 tw-text-sm tw-rounded-lg tw-border tw-border-gray-200 dark:tw-border-gray-600 tw-bg-gray-50 dark:tw-bg-gray-700 dark:tw-text-gray-100 focus:tw-outline-none focus:tw-ring-2 focus:tw-ring-blue-500" />
+            </div>
+
+            <div class="tw-flex tw-items-center tw-gap-1 tw-ml-auto">
+                @* Dark mode toggle *@
+                <button @@click="toggleDark()" class="tw-w-10 tw-h-10 tw-rounded-lg hover:tw-bg-gray-100 dark:hover:tw-bg-gray-700 tw-text-gray-500 dark:tw-text-gray-300">
+                    <i class="fas" :class="dark ? 'fa-sun' : 'fa-moon'"></i>
+                </button>
+
+                @* Notifications *@
+                <div class="tw-relative" x-data="{ open:false }">
+                    <button @@click="open=!open" class="tw-w-10 tw-h-10 tw-rounded-lg hover:tw-bg-gray-100 dark:hover:tw-bg-gray-700 tw-text-gray-500 dark:tw-text-gray-300 tw-relative">
+                        <i class="fas fa-bell"></i>
+                        @if ((int)(ViewBag.NotifyCount ?? 0) > 0)
+                        {
+                            <span class="tw-absolute tw-top-1.5 tw-right-1.5 tw-w-2.5 tw-h-2.5 tw-bg-red-500 tw-rounded-full tw-ring-2 tw-ring-white dark:tw-ring-gray-800"></span>
+                        }
+                    </button>
+                    <div x-show="open" x-cloak @@click.outside="open=false" class="tw-absolute tw-right-0 tw-mt-2 tw-w-72 tw-bg-white dark:tw-bg-gray-800 tw-rounded-xl tw-shadow-lg tw-border dark:tw-border-gray-700 tw-py-2 tw-text-sm">
+                        <p class="tw-px-4 tw-py-1 tw-font-semibold tw-text-gray-700 dark:tw-text-gray-200">Thông báo</p>
+                        @foreach (var n in (List<string>)(ViewBag.Notifications ?? new List<string>()))
+                        {
+                            <div class="tw-px-4 tw-py-2 hover:tw-bg-gray-50 dark:hover:tw-bg-gray-700/50 tw-text-gray-600 dark:tw-text-gray-300"><i class="fas fa-circle-info tw-text-blue-500 tw-mr-2"></i>@n</div>
+                        }
+                        @if ((ViewBag.Notifications == null) || ((List<string>)ViewBag.Notifications).Count == 0)
+                        {
+                            <p class="tw-px-4 tw-py-3 tw-text-gray-400 tw-text-center">Không có thông báo mới</p>
+                        }
+                    </div>
+                </div>
+
+                @* Avatar dropdown *@
+                <div class="tw-relative" x-data="{ open:false }">
+                    <button @@click="open=!open" class="tw-flex tw-items-center tw-gap-2 tw-pl-2 tw-pr-1 tw-py-1 tw-rounded-lg hover:tw-bg-gray-100 dark:hover:tw-bg-gray-700">
+                        <span class="tw-w-9 tw-h-9 tw-rounded-full tw-bg-blue-600 tw-text-white tw-flex tw-items-center tw-justify-center tw-text-sm tw-font-semibold">@initials</span>
+                        <span class="tw-hidden md:tw-block tw-text-left tw-leading-tight">
+                            <span class="tw-block tw-text-sm tw-font-semibold tw-text-gray-700 dark:tw-text-gray-100">@fullName</span>
+                            <span class="tw-block tw-text-xs tw-text-gray-400">@role</span>
+                        </span>
+                        <i class="fas fa-chevron-down tw-text-xs tw-text-gray-400"></i>
+                    </button>
+                    <div x-show="open" x-cloak @@click.outside="open=false" class="tw-absolute tw-right-0 tw-mt-2 tw-w-44 tw-bg-white dark:tw-bg-gray-800 tw-rounded-xl tw-shadow-lg tw-border dark:tw-border-gray-700 tw-py-1 tw-text-sm">
+                        <div class="tw-px-4 tw-py-2 tw-text-gray-500 tw-border-b dark:tw-border-gray-700 md:tw-hidden">@fullName</div>
+                        <form asp-controller="Account" asp-action="Logout" method="post">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="tw-w-full tw-text-left tw-px-4 tw-py-2 tw-text-red-600 hover:tw-bg-gray-50 dark:hover:tw-bg-gray-700"><i class="fas fa-sign-out-alt tw-mr-2"></i>Đăng xuất</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        @* ===== MAIN ===== *@
+        <main class="tw-flex-1 tw-p-4 sm:tw-p-6">
+            <h1 class="tw-text-xl tw-font-bold tw-mb-4 tw-text-gray-800 dark:tw-text-gray-100">@ViewData["Title"]</h1>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="tw-mb-4 tw-flex tw-items-center tw-gap-2 tw-px-4 tw-py-3 tw-rounded-lg tw-bg-green-50 tw-text-green-700 tw-border tw-border-green-200"><i class="fas fa-check-circle"></i>@TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="tw-mb-4 tw-flex tw-items-center tw-gap-2 tw-px-4 tw-py-3 tw-rounded-lg tw-bg-red-50 tw-text-red-700 tw-border tw-border-red-200"><i class="fas fa-exclamation-circle"></i>@TempData["Error"]</div>
+            }
+
+            @RenderBody()
+        </main>
     </div>
+</div>
+</div>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function adminShell() {
+            return {
+                dark: localStorage.getItem('ac-dark') === '1',
+                sidebarOpen: false,
+                toggleDark() { this.dark = !this.dark; localStorage.setItem('ac-dark', this.dark ? '1' : '0'); }
+            };
+        }
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

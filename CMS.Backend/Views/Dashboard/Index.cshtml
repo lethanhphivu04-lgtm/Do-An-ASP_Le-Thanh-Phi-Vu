@@ -1,46 +1,172 @@
+@using CMS.Backend.Helpers
+@model PaginatedList<CMS.Data.Entities.Order>
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Tổng quan hệ thống";
+    decimal totalRevenue = (decimal)ViewBag.TotalRevenue;
+    decimal thisMonth = (decimal)ViewBag.ThisMonthRevenue;
+    decimal growth = (decimal)ViewBag.Growth;
+    bool up = growth >= 0;
+    string[] statusText = { "Chờ duyệt", "Đang giao", "Đã hoàn tất" };
+    string[] statusCls = {
+        "tw-bg-amber-100 tw-text-amber-700",
+        "tw-bg-blue-100 tw-text-blue-700",
+        "tw-bg-green-100 tw-text-green-700"
+    };
 }
 
-<div class="row g-3">
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm text-white" style="background:#007bff;">
-            <div class="card-body">
-                <h2 class="fw-bold m-0">@ViewBag.ProductCount</h2>
-                <div><i class="fas fa-box"></i> Sản phẩm</div>
+@* ===== STAT CARDS ===== *@
+<div class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 xl:tw-grid-cols-4 tw-gap-4 tw-mb-6">
+    <div class="tw-bg-white dark:tw-bg-gray-800 tw-rounded-xl tw-shadow-sm tw-border dark:tw-border-gray-700 tw-p-5">
+        <div class="tw-flex tw-items-center tw-justify-between">
+            <div>
+                <p class="tw-text-sm tw-text-gray-500 dark:tw-text-gray-400">Tổng doanh thu</p>
+                <p class="tw-text-2xl tw-font-bold tw-mt-1">@totalRevenue.ToString("#,##0") ₫</p>
             </div>
+            <span class="tw-w-12 tw-h-12 tw-rounded-xl tw-bg-blue-100 tw-text-blue-600 tw-flex tw-items-center tw-justify-center tw-text-lg"><i class="fas fa-sack-dollar"></i></span>
         </div>
+        <p class="tw-text-xs tw-text-gray-400 tw-mt-3">Tháng này: @thisMonth.ToString("#,##0") ₫</p>
     </div>
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm text-white" style="background:#28a745;">
-            <div class="card-body">
-                <h2 class="fw-bold m-0">@ViewBag.PostCount</h2>
-                <div><i class="fas fa-newspaper"></i> Bài viết</div>
+
+    <div class="tw-bg-white dark:tw-bg-gray-800 tw-rounded-xl tw-shadow-sm tw-border dark:tw-border-gray-700 tw-p-5">
+        <div class="tw-flex tw-items-center tw-justify-between">
+            <div>
+                <p class="tw-text-sm tw-text-gray-500 dark:tw-text-gray-400">Tổng đơn hàng</p>
+                <p class="tw-text-2xl tw-font-bold tw-mt-1">@ViewBag.TotalOrders</p>
             </div>
+            <span class="tw-w-12 tw-h-12 tw-rounded-xl tw-bg-purple-100 tw-text-purple-600 tw-flex tw-items-center tw-justify-center tw-text-lg"><i class="fas fa-receipt"></i></span>
         </div>
+        <p class="tw-text-xs tw-text-gray-400 tw-mt-3">@ViewBag.PendingOrders đơn đang chờ duyệt</p>
     </div>
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm text-white" style="background:#fd7e14;">
-            <div class="card-body">
-                <h2 class="fw-bold m-0">@ViewBag.CustomerCount</h2>
-                <div><i class="fas fa-users"></i> Khách hàng</div>
+
+    <div class="tw-bg-white dark:tw-bg-gray-800 tw-rounded-xl tw-shadow-sm tw-border dark:tw-border-gray-700 tw-p-5">
+        <div class="tw-flex tw-items-center tw-justify-between">
+            <div>
+                <p class="tw-text-sm tw-text-gray-500 dark:tw-text-gray-400">Khách hàng</p>
+                <p class="tw-text-2xl tw-font-bold tw-mt-1">@ViewBag.TotalCustomers</p>
             </div>
+            <span class="tw-w-12 tw-h-12 tw-rounded-xl tw-bg-orange-100 tw-text-orange-600 tw-flex tw-items-center tw-justify-center tw-text-lg"><i class="fas fa-users"></i></span>
         </div>
+        <p class="tw-text-xs tw-text-gray-400 tw-mt-3">@ViewBag.TotalProducts sản phẩm đang bán</p>
     </div>
-    <div class="col-md-3">
-        <div class="card border-0 shadow-sm text-white" style="background:#6f42c1;">
-            <div class="card-body">
-                <h2 class="fw-bold m-0">@ViewBag.OrderCount</h2>
-                <div><i class="fas fa-receipt"></i> Đơn hàng</div>
+
+    <div class="tw-bg-white dark:tw-bg-gray-800 tw-rounded-xl tw-shadow-sm tw-border dark:tw-border-gray-700 tw-p-5">
+        <div class="tw-flex tw-items-center tw-justify-between">
+            <div>
+                <p class="tw-text-sm tw-text-gray-500 dark:tw-text-gray-400">Tăng trưởng tháng</p>
+                <p class="tw-text-2xl tw-font-bold tw-mt-1 @(up ? "tw-text-green-600" : "tw-text-red-600")">
+                    <i class="fas @(up ? "fa-arrow-trend-up" : "fa-arrow-trend-down") tw-text-base"></i> @growth%
+                </p>
             </div>
+            <span class="tw-w-12 tw-h-12 tw-rounded-xl @(up ? "tw-bg-green-100 tw-text-green-600" : "tw-bg-red-100 tw-text-red-600") tw-flex tw-items-center tw-justify-center tw-text-lg"><i class="fas fa-chart-line"></i></span>
         </div>
+        <p class="tw-text-xs tw-text-gray-400 tw-mt-3">So với tháng trước</p>
     </div>
 </div>
 
-<div class="card border-0 shadow-sm mt-4">
-    <div class="card-body">
-        <h6 class="fw-bold"><i class="fas fa-triangle-exclamation text-warning"></i> Cảnh báo tồn kho</h6>
-        <p class="text-muted m-0">Hiện có <strong>@ViewBag.LowStock</strong> sản phẩm sắp hết hàng (tồn kho dưới 10). Hãy kiểm tra mục Sản phẩm để nhập thêm.</p>
+@* ===== REVENUE CHART ===== *@
+<div class="tw-bg-white dark:tw-bg-gray-800 tw-rounded-xl tw-shadow-sm tw-border dark:tw-border-gray-700 tw-p-5 tw-mb-6">
+    <div class="tw-flex tw-items-center tw-justify-between tw-mb-4">
+        <h2 class="tw-font-semibold tw-text-gray-700 dark:tw-text-gray-100">Doanh thu 6 tháng gần nhất</h2>
+        <span class="tw-text-xs tw-px-2 tw-py-1 tw-rounded-full tw-bg-blue-50 tw-text-blue-600">Theo tháng</span>
     </div>
+    <div class="tw-h-72"><canvas id="revenueChart"></canvas></div>
 </div>
+
+@* ===== LATEST ORDERS ===== *@
+<div class="tw-bg-white dark:tw-bg-gray-800 tw-rounded-xl tw-shadow-sm tw-border dark:tw-border-gray-700 tw-overflow-hidden">
+    <div class="tw-px-5 tw-py-4 tw-border-b dark:tw-border-gray-700 tw-flex tw-items-center tw-justify-between">
+        <h2 class="tw-font-semibold tw-text-gray-700 dark:tw-text-gray-100">Đơn hàng mới nhất</h2>
+        <a asp-controller="Order" asp-action="Index" class="tw-text-sm tw-text-blue-600 hover:tw-underline">Xem tất cả</a>
+    </div>
+
+    @if (Model.TotalItems == 0)
+    {
+        <div class="tw-text-center tw-py-12 tw-text-gray-400">
+            <i class="fas fa-inbox tw-text-4xl tw-mb-3"></i>
+            <p>Chưa có đơn hàng nào.</p>
+        </div>
+    }
+    else
+    {
+        <div class="tw-overflow-x-auto">
+            <table class="tw-w-full tw-text-sm">
+                <thead class="tw-bg-gray-50 dark:tw-bg-gray-700/50 tw-text-gray-500 dark:tw-text-gray-300 tw-text-left">
+                    <tr>
+                        <th class="tw-px-5 tw-py-3 tw-font-medium">Mã đơn</th>
+                        <th class="tw-px-5 tw-py-3 tw-font-medium">Khách hàng</th>
+                        <th class="tw-px-5 tw-py-3 tw-font-medium">Ngày đặt</th>
+                        <th class="tw-px-5 tw-py-3 tw-font-medium">Tổng tiền</th>
+                        <th class="tw-px-5 tw-py-3 tw-font-medium">Trạng thái</th>
+                        <th class="tw-px-5 tw-py-3"></th>
+                    </tr>
+                </thead>
+                <tbody class="tw-divide-y dark:tw-divide-gray-700">
+                    @foreach (var o in Model)
+                    {
+                        var total = o.OrderDetails?.Sum(d => d.Quantity * d.UnitPrice) ?? 0;
+                        var st = (o.Status >= 0 && o.Status <= 2) ? o.Status : 0;
+                        <tr class="hover:tw-bg-gray-50 dark:hover:tw-bg-gray-700/40 tw-transition">
+                            <td class="tw-px-5 tw-py-3 tw-font-semibold">#@o.Id</td>
+                            <td class="tw-px-5 tw-py-3">@o.Customer?.FullName</td>
+                            <td class="tw-px-5 tw-py-3 tw-text-gray-500">@o.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="tw-px-5 tw-py-3 tw-font-semibold tw-text-blue-600">@total.ToString("#,##0") ₫</td>
+                            <td class="tw-px-5 tw-py-3"><span class="tw-text-xs tw-px-2.5 tw-py-1 tw-rounded-full @statusCls[st]">@statusText[st]</span></td>
+                            <td class="tw-px-5 tw-py-3 tw-text-right"><a asp-controller="Order" asp-action="Details" asp-route-id="@o.Id" class="tw-text-gray-400 hover:tw-text-blue-600"><i class="fas fa-eye"></i></a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @* Pagination *@
+        <div class="tw-flex tw-items-center tw-justify-between tw-px-5 tw-py-3 tw-border-t dark:tw-border-gray-700 tw-text-sm">
+            <span class="tw-text-gray-500">Trang @Model.PageIndex / @Model.TotalPages · @Model.TotalItems đơn</span>
+            <div class="tw-flex tw-gap-1">
+                <a asp-action="Index" asp-route-page="@(Model.PageIndex - 1)"
+                   class="tw-px-3 tw-py-1.5 tw-rounded-lg tw-border dark:tw-border-gray-600 @(Model.HasPreviousPage ? "hover:tw-bg-gray-100 dark:hover:tw-bg-gray-700" : "tw-opacity-40 tw-pointer-events-none")">«</a>
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <a asp-action="Index" asp-route-page="@i"
+                       class="tw-px-3 tw-py-1.5 tw-rounded-lg tw-border dark:tw-border-gray-600 @(i == Model.PageIndex ? "tw-bg-blue-600 tw-text-white tw-border-blue-600" : "hover:tw-bg-gray-100 dark:hover:tw-bg-gray-700")">@i</a>
+                }
+                <a asp-action="Index" asp-route-page="@(Model.PageIndex + 1)"
+                   class="tw-px-3 tw-py-1.5 tw-rounded-lg tw-border dark:tw-border-gray-600 @(Model.HasNextPage ? "hover:tw-bg-gray-100 dark:hover:tw-bg-gray-700" : "tw-opacity-40 tw-pointer-events-none")">»</a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        (function () {
+            const ctx = document.getElementById('revenueChart');
+            const labels = @Html.Raw(ViewBag.ChartLabels);
+            const data = @Html.Raw(ViewBag.ChartValues);
+            const grad = ctx.getContext('2d').createLinearGradient(0, 0, 0, 280);
+            grad.addColorStop(0, 'rgba(37,99,235,0.45)');
+            grad.addColorStop(1, 'rgba(37,99,235,0.02)');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Doanh thu (₫)', data: data,
+                        borderColor: '#2563eb', backgroundColor: grad,
+                        fill: true, tension: 0.35, pointBackgroundColor: '#2563eb', pointRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false },
+                        tooltip: { callbacks: { label: c => c.parsed.y.toLocaleString('vi-VN') + ' ₫' } } },
+                    scales: {
+                        y: { ticks: { callback: v => v.toLocaleString('vi-VN') }, grid: { color: 'rgba(148,163,184,0.15)' } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        })();
+    </script>
+}
