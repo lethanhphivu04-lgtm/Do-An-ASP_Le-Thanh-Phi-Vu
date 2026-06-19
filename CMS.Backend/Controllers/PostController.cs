@@ -104,11 +104,13 @@ namespace CMS.Backend.Controllers
             try
             {
                 var url = await _upload.SaveImageAsync(upload, "editor");
-                return Json(new { uploaded = 1, url });
+                // CKEditor 5 SimpleUpload đọc thuộc tính "url" khi thành công (HTTP 2xx)
+                return Ok(new { url });
             }
             catch (Exception ex)
             {
-                return Json(new { uploaded = 0, error = new { message = ex.Message } });
+                // CKEditor 5 hiển thị lỗi từ error.message khi nhận status không phải 2xx
+                return BadRequest(new { error = new { message = ex.Message } });
             }
         }
 
