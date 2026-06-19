@@ -1,0 +1,3 @@
+"Tên đề tài: Hệ Thống Phân Phối Phụ Tùng & Chăm Sóc Xe (THANHVUcms.AutoCare)
+ Mô tả: Bán lẻ dầu nhớt, lốp xe, phụ tùng thay thế. Tích hợp tính năng cho phép khách hàng tra cứu xe của mình dùng loại phụ tùng nào, đồng thời đặt lịch mang xe đến gara để bảo dưỡng hoặc thay thế.
+ Phần CMS (Post): Cẩm nang tự kiểm tra và bảo dưỡng xe định kỳ tại nhà, cách nhận biết dấu hiệu mòn lốp hay cạn nhớt, đánh giá các dòng phụ tùng tối ưu chi phí cho dân chạy xe dịch vụ."
