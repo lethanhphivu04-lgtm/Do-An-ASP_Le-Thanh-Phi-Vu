@@ -1,0 +1,50 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
+import { CartProvider } from './context/CartContext';
+import { AuthProvider } from './context/AuthContext';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+
+// Bố cục chung: Header trên cùng, nội dung ở giữa, Footer dưới cùng
+function Layout() {
+    return (
+        <>
+            <Header />
+            <main style={{ minHeight: '70vh' }}>
+                <Outlet />
+            </main>
+            <Footer />
+        </>
+    );
+}
+
+// Trang tạm cho các mục sẽ hoàn thiện ở buổi sau
+function ComingSoon() {
+    return (
+        <div className="container text-center py-5">
+            <i className="fas fa-screwdriver-wrench fa-3x text-muted mb-3"></i>
+            <h4>Trang đang được xây dựng</h4>
+            <p className="text-muted">Tính năng này sẽ hoàn thiện trong các buổi tiếp theo.</p>
+        </div>
+    );
+}
+
+function App() {
+    return (
+        <AuthProvider>
+            <CartProvider>
+                <BrowserRouter>
+                    <Routes>
+                        <Route element={<Layout />}>
+                            <Route path="/" element={<Home />} />
+                            <Route path="*" element={<ComingSoon />} />
+                        </Route>
+                    </Routes>
+                </BrowserRouter>
+            </CartProvider>
+        </AuthProvider>
+    );
+}
+
+export default App;
