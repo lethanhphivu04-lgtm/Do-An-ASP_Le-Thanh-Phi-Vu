@@ -17,6 +17,7 @@ namespace CMS.Backend.Data
             SeedProductCatalog(context);
             SeedBlog(context);
             SeedDemoCustomer(context);
+            SeedDemoOrder(context);
         }
 
         // --- Tài khoản quản trị (mật khẩu băm BCrypt một chiều) ---
@@ -122,6 +123,31 @@ namespace CMS.Backend.Data
                 Address = "123 Lê Lợi, Quận 1, TP.HCM",
                 Password = BCrypt.Net.BCrypt.HashPassword("Khach@123")
             });
+            context.SaveChanges();
+        }
+
+        // --- Đơn hàng demo phục vụ chụp minh chứng mục Quản lý đơn hàng ---
+        private static void SeedDemoOrder(ApplicationDbContext context)
+        {
+            if (context.Orders.Any()) return;
+
+            var customer = context.Customers.FirstOrDefault();
+            var products = context.Products.OrderBy(p => p.Id).Take(2).ToList();
+            if (customer == null || products.Count < 2) return;
+
+            var order = new Order
+            {
+                CustomerId = customer.Id,
+                OrderDate = DateTime.Now.AddDays(-1),
+                Status = 0, // Chờ duyệt
+                Notes = "Giao hàng trong giờ hành chính.",
+                OrderDetails = new List<OrderDetail>
+                {
+                    new OrderDetail { ProductId = products[0].Id, Quantity = 2, UnitPrice = products[0].Price },
+                    new OrderDetail { ProductId = products[1].Id, Quantity = 1, UnitPrice = products[1].Price }
+                }
+            };
+            context.Orders.Add(order);
             context.SaveChanges();
         }
     }
