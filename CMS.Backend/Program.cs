@@ -18,6 +18,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
     });
 
+// Dịch vụ lưu ảnh tải lên (dùng chung cho upload ảnh sản phẩm, bài viết...)
+builder.Services.AddScoped<CMS.Backend.Helpers.IFileUploadService, CMS.Backend.Helpers.FileUploadService>();
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 

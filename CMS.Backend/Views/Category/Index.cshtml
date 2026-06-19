@@ -1,0 +1,38 @@
+@model IEnumerable<CMS.Data.Entities.Category>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Danh mục bài viết";
+    var counts = ViewBag.PostCounts as Dictionary<int, int> ?? new();
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-3">
+            <h6 class="fw-bold m-0">Danh sách danh mục blog</h6>
+            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Thêm danh mục</a>
+        </div>
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr><th>#</th><th>Tên danh mục</th><th>Mô tả</th><th>Số bài viết</th><th style="width:160px">Thao tác</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td class="fw-semibold">@item.Name</td>
+                    <td class="text-muted">@item.Description</td>
+                    <td><span class="badge bg-info">@(counts.ContainsKey(item.Id) ? counts[item.Id] : 0)</span></td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa danh mục này?');">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

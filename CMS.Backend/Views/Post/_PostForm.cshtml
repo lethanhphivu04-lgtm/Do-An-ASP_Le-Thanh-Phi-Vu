@@ -1,0 +1,43 @@
+@model CMS.Data.Entities.Post
+@{
+    var isEdit = Model.Id != 0;
+}
+<div asp-validation-summary="ModelOnly" class="text-danger small"></div>
+<div class="row">
+    <div class="col-md-8">
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label">Tiêu đề</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Summary" class="form-label">Tóm tắt (sapo)</label>
+            <textarea asp-for="Summary" class="form-control" rows="2"></textarea>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Content" class="form-label">Nội dung chi tiết</label>
+            <textarea asp-for="Content" id="editor" class="form-control"></textarea>
+            <small class="text-muted">Dùng thanh công cụ để định dạng và chèn ảnh trực tiếp vào nội dung.</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="mb-3">
+            <label asp-for="CategoryId" class="form-label">Danh mục</label>
+            <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+                <option value="">-- Chọn danh mục --</option>
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Ảnh đại diện</label>
+            <input type="file" name="imageFile" accept="image/*" class="form-control" />
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="img-fluid mt-2 rounded" style="max-height:140px" />
+                <div class="form-text">Để trống nếu giữ ảnh hiện tại.</div>
+            }
+        </div>
+    </div>
+</div>
+<button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> @(isEdit ? "Cập nhật" : "Đăng bài")</button>
+<a asp-action="Index" class="btn btn-secondary">Hủy</a>

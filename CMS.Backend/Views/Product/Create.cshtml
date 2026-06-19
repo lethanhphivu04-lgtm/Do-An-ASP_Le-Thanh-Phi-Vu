@@ -1,0 +1,13 @@
+@model CMS.Data.Entities.Product
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Thêm sản phẩm";
+}
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <partial name="_ProductForm" model="Model" />
+        </form>
+    </div>
+</div>
+@section Scripts { @await Html.PartialAsync("_ValidationScriptsPartial") }

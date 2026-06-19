@@ -1,0 +1,71 @@
+@using CMS.Backend.Helpers
+@model PaginatedList<CMS.Data.Entities.Product>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Quản lý sản phẩm";
+    var keyword = ViewBag.Keyword as string;
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-3">
+            <h6 class="fw-bold m-0">Danh sách sản phẩm (@Model.TotalItems sản phẩm)</h6>
+            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Thêm sản phẩm</a>
+        </div>
+
+        <form asp-action="Index" method="get" class="row g-2 mb-3" style="max-width:420px">
+            <div class="col">
+                <input type="text" name="keyword" value="@keyword" class="form-control form-control-sm" placeholder="Tìm theo tên sản phẩm..." />
+            </div>
+            <div class="col-auto"><button class="btn btn-sm btn-outline-primary"><i class="fas fa-search"></i></button></div>
+        </form>
+
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr><th style="width:70px">Ảnh</th><th>Tên</th><th>Ngành hàng</th><th>Giá</th><th>Tồn kho</th><th>Hot</th><th style="width:140px">Thao tác</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ImageUrl)) { <img src="@item.ImageUrl" style="width:50px;height:50px;object-fit:cover;border-radius:6px" /> }
+                        else { <span class="text-muted small">—</span> }
+                    </td>
+                    <td class="fw-semibold">@item.Name</td>
+                    <td><span class="badge bg-secondary">@item.CategoryProduct?.Name</span></td>
+                    <td>@item.Price.ToString("#,##0") ₫</td>
+                    <td>
+                        <span class="badge @(item.StockQuantity < 10 ? "bg-danger" : "bg-success")">@item.StockQuantity</span>
+                    </td>
+                    <td>@(item.IsHot ? Html.Raw("<i class='fas fa-fire text-danger'></i>") : Html.Raw("—"))</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa sản phẩm này?');">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+
+        <nav>
+            <ul class="pagination pagination-sm justify-content-center mb-0">
+                <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageIndex - 1)" asp-route-keyword="@keyword">«</a>
+                </li>
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-page="@i" asp-route-keyword="@keyword">@i</a>
+                    </li>
+                }
+                <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
+                    <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageIndex + 1)" asp-route-keyword="@keyword">»</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>

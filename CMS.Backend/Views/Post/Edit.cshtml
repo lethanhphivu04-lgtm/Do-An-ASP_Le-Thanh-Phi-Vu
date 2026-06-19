@@ -1,0 +1,27 @@
+@model CMS.Data.Entities.Post
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Sửa bài viết";
+}
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedDate" />
+            <partial name="_PostForm" model="Model" />
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+    <script src="https://cdn.ckeditor.com/ckeditor5/41.3.1/classic/ckeditor.js"></script>
+    <script>
+        ClassicEditor
+            .create(document.querySelector('#editor'), {
+                simpleUpload: { uploadUrl: '@Url.Action("UploadImage", "Post")' }
+            })
+            .catch(error => console.error(error));
+    </script>
+}
