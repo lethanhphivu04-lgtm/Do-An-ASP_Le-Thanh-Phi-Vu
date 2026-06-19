@@ -1,0 +1,76 @@
+using CMS.Backend.Models.Api;
+using CMS.Data;
+using CMS.Data.Entities;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace CMS.Backend.Controllers.Api
+{
+    // Web API đặt hàng cho ReactJS (luồng Checkout)
+    [Route("api/[controller]")]
+    [ApiController]
+    public class OrdersController : ControllerBase
+    {
+        private readonly ApplicationDbContext _context;
+        public OrdersController(ApplicationDbContext context) => _context = context;
+
+        // POST /api/orders -> tạo đơn hàng mới + trừ tồn kho (trong 1 transaction)
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] CheckoutRequest req)
+        {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            // Khách hàng phải tồn tại
+            var customer = await _context.Customers.FindAsync(req.CustomerId);
+            if (customer == null)
+                return BadRequest(new { message = "Khách hàng không hợp lệ. Vui lòng đăng nhập lại." });
+
+            // Gộp các dòng trùng ProductId để tính tồn kho chính xác
+            var merged = req.Items
+                .Where(i => i.Quantity > 0)
+                .GroupBy(i => i.ProductId)
+                .Select(g => new { ProductId = g.Key, Quantity = g.Sum(x => x.Quantity) })
+                .ToList();
+
+            if (merged.Count == 0)
+                return BadRequest(new { message = "Giỏ hàng trống." });
+
+            using var tx = await _context.Database.BeginTransactionAsync();
+
+            var order = new Order
+            {
+                CustomerId = req.CustomerId,
+                OrderDate = DateTime.Now,
+                Status = 0, // Chờ duyệt
+                Notes = req.Notes,
+                OrderDetails = new List<OrderDetail>()
+            };
+
+            foreach (var item in merged)
+            {
+                var product = await _context.Products.FindAsync(item.ProductId);
+                if (product == null)
+                    return BadRequest(new { message = $"Sản phẩm #{item.ProductId} không tồn tại." });
+
+                // Chặn vượt tồn kho ở phía server (không chỉ tin vào React)
+                if (product.StockQuantity < item.Quantity)
+                    return BadRequest(new { message = $"Sản phẩm \"{product.Name}\" chỉ còn {product.StockQuantity} trong kho." });
+
+                product.StockQuantity -= item.Quantity; // Trừ tồn kho
+                order.OrderDetails.Add(new OrderDetail
+                {
+                    ProductId = product.Id,
+                    Quantity = item.Quantity,
+                    UnitPrice = product.Price // Chốt giá tại thời điểm mua
+                });
+            }
+
+            _context.Orders.Add(order);
+            await _context.SaveChangesAsync();
+            await tx.CommitAsync();
+
+            var total = order.OrderDetails.Sum(d => d.Quantity * d.UnitPrice);
+            return Ok(new { orderId = order.Id, total, message = "Đặt hàng thành công!" });
+        }
+    }
+}

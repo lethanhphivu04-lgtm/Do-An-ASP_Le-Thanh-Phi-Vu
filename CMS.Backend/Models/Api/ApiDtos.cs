@@ -1,0 +1,38 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace CMS.Backend.Models.Api
+{
+    // ===== Request DTO cho các endpoint POST của Web API (ReactJS gửi lên) =====
+
+    // Đăng ký tài khoản khách hàng
+    public class RegisterRequest
+    {
+        [Required] public string FullName { get; set; } = string.Empty;
+        [Required, EmailAddress] public string Email { get; set; } = string.Empty;
+        public string? Phone { get; set; }
+        public string? Address { get; set; }
+        [Required, MinLength(6)] public string Password { get; set; } = string.Empty;
+    }
+
+    // Đăng nhập khách hàng
+    public class LoginRequest
+    {
+        [Required, EmailAddress] public string Email { get; set; } = string.Empty;
+        [Required] public string Password { get; set; } = string.Empty;
+    }
+
+    // Một dòng sản phẩm trong giỏ khi đặt hàng
+    public class CheckoutItem
+    {
+        public int ProductId { get; set; }
+        public int Quantity { get; set; }
+    }
+
+    // Yêu cầu đặt hàng (checkout) gửi từ trang Cart/Checkout
+    public class CheckoutRequest
+    {
+        public int CustomerId { get; set; }
+        public string? Notes { get; set; }
+        [Required, MinLength(1)] public List<CheckoutItem> Items { get; set; } = new();
+    }
+}
