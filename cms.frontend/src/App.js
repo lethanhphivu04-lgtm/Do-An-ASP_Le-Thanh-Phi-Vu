@@ -13,6 +13,8 @@ import Cart from './pages/Cart';
 import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 // Bố cục chung: Header trên cùng, nội dung ở giữa, Footer dưới cùng
 function Layout() {
@@ -54,6 +56,8 @@ function App() {
                             <Route path="/checkout" element={<Checkout />} />
                             <Route path="/login" element={<Login />} />
                             <Route path="/register" element={<Register />} />
+                            <Route path="/forgot-password" element={<ForgotPassword />} />
+                            <Route path="/reset-password" element={<ResetPassword />} />
                             <Route path="*" element={<ComingSoon />} />
                         </Route>
                     </Routes>

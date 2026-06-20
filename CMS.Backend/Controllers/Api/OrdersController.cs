@@ -1,4 +1,6 @@
+using System.Text;
 using CMS.Backend.Models.Api;
+using CMS.Backend.Services;
 using CMS.Data;
 using CMS.Data.Entities;
 using Microsoft.AspNetCore.Mvc;
@@ -12,7 +14,12 @@ namespace CMS.Backend.Controllers.Api
     public class OrdersController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
-        public OrdersController(ApplicationDbContext context) => _context = context;
+        private readonly IEmailService _email;
+        public OrdersController(ApplicationDbContext context, IEmailService email)
+        {
+            _context = context;
+            _email = email;
+        }
 
         // POST /api/orders -> tạo đơn hàng mới + trừ tồn kho (trong 1 transaction)
         [HttpPost]
@@ -46,6 +53,9 @@ namespace CMS.Backend.Controllers.Api
                 OrderDetails = new List<OrderDetail>()
             };
 
+            // Lưu lại tên SP để dựng nội dung email xác nhận
+            var emailLines = new List<(string Name, int Qty, decimal Price)>();
+
             foreach (var item in merged)
             {
                 var product = await _context.Products.FindAsync(item.ProductId);
@@ -63,6 +73,7 @@ namespace CMS.Backend.Controllers.Api
                     Quantity = item.Quantity,
                     UnitPrice = product.Price // Chốt giá tại thời điểm mua
                 });
+                emailLines.Add((product.Name, item.Quantity, product.Price));
             }
 
             _context.Orders.Add(order);
@@ -70,7 +81,29 @@ namespace CMS.Backend.Controllers.Api
             await tx.CommitAsync();
 
             var total = order.OrderDetails.Sum(d => d.Quantity * d.UnitPrice);
+
+            // Gửi email xác nhận đơn hàng cho khách (không để lỗi email làm hỏng đơn)
+            try { await _email.SendAsync(customer.Email, $"AutoCare - Xác nhận đơn hàng #{order.Id}", BuildOrderEmail(order, customer, emailLines, total)); }
+            catch { /* đã log trong EmailService */ }
+
             return Ok(new { orderId = order.Id, total, message = "Đặt hàng thành công!" });
+        }
+
+        // Dựng nội dung HTML email xác nhận đơn hàng
+        private static string BuildOrderEmail(Order order, Customer customer, List<(string Name, int Qty, decimal Price)> lines, decimal total)
+        {
+            var sb = new StringBuilder();
+            sb.Append($"<p>Xin chào <strong>{customer.FullName}</strong>,</p>");
+            sb.Append($"<p>Cảm ơn bạn đã đặt hàng tại AutoCare. Mã đơn hàng của bạn là <strong>#{order.Id}</strong> (ngày {order.OrderDate:dd/MM/yyyy HH:mm}).</p>");
+            sb.Append("<table border='1' cellpadding='8' cellspacing='0' style='border-collapse:collapse'>");
+            sb.Append("<tr style='background:#f1f5f9'><th>Sản phẩm</th><th>SL</th><th>Đơn giá</th><th>Thành tiền</th></tr>");
+            foreach (var l in lines)
+                sb.Append($"<tr><td>{l.Name}</td><td align='center'>{l.Qty}</td><td align='right'>{l.Price:#,##0} đ</td><td align='right'>{(l.Qty * l.Price):#,##0} đ</td></tr>");
+            sb.Append($"<tr><td colspan='3' align='right'><strong>Tổng cộng</strong></td><td align='right'><strong>{total:#,##0} đ</strong></td></tr>");
+            sb.Append("</table>");
+            if (!string.IsNullOrWhiteSpace(order.Notes)) sb.Append($"<p>Ghi chú: {order.Notes}</p>");
+            sb.Append("<p>Chúng tôi sẽ liên hệ và giao hàng sớm nhất. Trân trọng,<br/>AutoCare.</p>");
+            return sb.ToString();
         }
     }
 }

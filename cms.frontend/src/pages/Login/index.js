@@ -46,7 +46,10 @@ function Login() {
                             {loading ? 'Đang xử lý...' : 'Đăng nhập'}
                         </button>
                     </form>
-                    <p className="text-center small mt-3 mb-0">
+                    <p className="text-center small mt-3 mb-1">
+                        <Link to="/forgot-password">Quên mật khẩu?</Link>
+                    </p>
+                    <p className="text-center small mb-0">
                         Chưa có tài khoản? <Link to="/register">Đăng ký</Link>
                     </p>
                 </div>

@@ -21,6 +21,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 // Dịch vụ lưu ảnh tải lên (dùng chung cho upload ảnh sản phẩm, bài viết...)
 builder.Services.AddScoped<CMS.Backend.Helpers.IFileUploadService, CMS.Backend.Helpers.FileUploadService>();
 
+// Dịch vụ gửi email (SMTP nếu cấu hình, ngược lại lưu file demo)
+builder.Services.AddScoped<CMS.Backend.Services.IEmailService, CMS.Backend.Services.EmailService>();
+
 // CORS: cho phép ứng dụng ReactJS (chạy cổng khác) gọi Web API
 const string ReactCorsPolicy = "AllowReactApp";
 builder.Services.AddCors(options =>

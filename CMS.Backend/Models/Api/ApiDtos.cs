@@ -35,4 +35,18 @@ namespace CMS.Backend.Models.Api
         public string? Notes { get; set; }
         [Required, MinLength(1)] public List<CheckoutItem> Items { get; set; } = new();
     }
+
+    // Quên mật khẩu: gửi email chứa link đặt lại
+    public class ForgotPasswordRequest
+    {
+        [Required, EmailAddress] public string Email { get; set; } = string.Empty;
+    }
+
+    // Đặt lại mật khẩu bằng token nhận từ email
+    public class ResetPasswordRequest
+    {
+        [Required, EmailAddress] public string Email { get; set; } = string.Empty;
+        [Required] public string Token { get; set; } = string.Empty;
+        [Required, MinLength(6)] public string NewPassword { get; set; } = string.Empty;
+    }
 }

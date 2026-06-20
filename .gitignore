@@ -3,6 +3,9 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+# Email demo lưu ra file (chế độ EmailSettings.Enabled = false)
+CMS.Backend/wwwroot/sent-emails/
+
 # dotenv files
 .env
 

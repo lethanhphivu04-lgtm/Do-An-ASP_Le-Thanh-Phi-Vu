@@ -24,6 +24,10 @@ namespace CMS.Data.Entities
         [Required]
         public string Password { get; set; } = string.Empty;
 
+        // Token đặt lại mật khẩu (Quên mật khẩu) + thời hạn hiệu lực
+        public string? ResetToken { get; set; }
+        public DateTime? ResetTokenExpiry { get; set; }
+
         public virtual ICollection<Order>? Orders { get; set; }
     }
 }
