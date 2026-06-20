@@ -1,0 +1,45 @@
+@model IEnumerable<CMS.Data.Entities.Vehicle>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Dòng xe & tra cứu phụ tùng";
+}
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-3">
+            <h6 class="fw-bold m-0">Danh sách dòng xe (@Model.Count())</h6>
+            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Thêm dòng xe</a>
+        </div>
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr><th style="width:70px">Ảnh</th><th>Hãng</th><th>Dòng xe</th><th>Năm</th><th>Số phụ tùng</th><th style="width:230px">Thao tác</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var v in Model)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(v.ImageUrl)) { <img src="@v.ImageUrl" style="width:50px;height:50px;object-fit:cover;border-radius:6px" /> }
+                        else { <span class="text-muted small">—</span> }
+                    </td>
+                    <td class="fw-semibold">@v.Brand</td>
+                    <td>@v.Model</td>
+                    <td class="small">@(v.Year?.ToString() ?? "—")</td>
+                    <td><span class="badge bg-info">@(v.VehicleParts?.Count ?? 0)</span></td>
+                    <td>
+                        <a asp-action="ManageParts" asp-route-id="@v.Id" class="btn btn-sm btn-outline-primary"><i class="fas fa-screwdriver-wrench"></i> Phụ tùng</a>
+                        <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></a>
+                        <form asp-action="Delete" asp-route-id="@v.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa dòng xe này?');">
+                            @Html.AntiForgeryToken()
+                            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        @if (!Model.Any())
+        {
+            <p class="text-muted text-center py-3 mb-0">Chưa có dòng xe nào.</p>
+        }
+    </div>
+</div>

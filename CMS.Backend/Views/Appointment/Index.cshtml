@@ -1,0 +1,37 @@
+@model IEnumerable<CMS.Data.Entities.Appointment>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Lịch hẹn bảo dưỡng";
+    string[] statusText = { "Chờ xác nhận", "Đã xác nhận", "Đã hoàn tất", "Đã hủy" };
+    string[] statusCls = { "bg-warning text-dark", "bg-info", "bg-success", "bg-secondary" };
+}
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3">Danh sách lịch hẹn (@Model.Count())</h6>
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr><th>Mã</th><th>Khách hàng</th><th>Điện thoại</th><th>Xe</th><th>Dịch vụ</th><th>Ngày hẹn</th><th>Trạng thái</th><th style="width:100px">Xem</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var a in Model)
+            {
+                var st = (a.Status >= 0 && a.Status <= 3) ? a.Status : 0;
+                <tr>
+                    <td>#@a.Id</td>
+                    <td class="fw-semibold">@a.FullName</td>
+                    <td class="small">@a.Phone</td>
+                    <td class="small">@a.VehicleInfo</td>
+                    <td class="small">@a.ServiceType</td>
+                    <td class="small">@a.AppointmentDate.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td><span class="badge @statusCls[st]">@statusText[st]</span></td>
+                    <td><a asp-action="Details" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary"><i class="fas fa-eye"></i></a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        @if (!Model.Any())
+        {
+            <p class="text-muted text-center py-3 mb-0">Chưa có lịch hẹn nào.</p>
+        }
+    </div>
+</div>

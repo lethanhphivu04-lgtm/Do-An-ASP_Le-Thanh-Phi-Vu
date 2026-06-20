@@ -49,4 +49,16 @@ namespace CMS.Backend.Models.Api
         [Required] public string Token { get; set; } = string.Empty;
         [Required, MinLength(6)] public string NewPassword { get; set; } = string.Empty;
     }
+
+    // Đặt lịch hẹn mang xe đến gara (gửi từ trang React "Đặt lịch")
+    public class BookAppointmentRequest
+    {
+        public int? CustomerId { get; set; }
+        [Required(ErrorMessage = "Vui lòng nhập họ tên")] public string FullName { get; set; } = string.Empty;
+        [Required(ErrorMessage = "Vui lòng nhập số điện thoại")] public string Phone { get; set; } = string.Empty;
+        [Required(ErrorMessage = "Vui lòng nhập thông tin xe")] public string VehicleInfo { get; set; } = string.Empty;
+        [Required(ErrorMessage = "Vui lòng chọn loại dịch vụ")] public string ServiceType { get; set; } = string.Empty;
+        [Required(ErrorMessage = "Vui lòng chọn ngày giờ hẹn")] public DateTime AppointmentDate { get; set; }
+        public string? Notes { get; set; }
+    }
 }

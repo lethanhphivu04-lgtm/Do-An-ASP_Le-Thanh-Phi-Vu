@@ -18,6 +18,8 @@ namespace CMS.Backend.Data
             SeedBlog(context);
             SeedDemoCustomer(context);
             SeedDemoOrder(context);
+            SeedVehicles(context);
+            SeedDemoAppointment(context);
         }
 
         // --- Tài khoản quản trị (mật khẩu băm BCrypt một chiều) ---
@@ -148,6 +150,76 @@ namespace CMS.Backend.Data
                 }
             };
             context.Orders.Add(order);
+            context.SaveChanges();
+        }
+
+        // --- Dòng xe + phụ tùng tương thích (tính năng tra cứu xe ↔ phụ tùng) ---
+        private static void SeedVehicles(ApplicationDbContext context)
+        {
+            if (context.Vehicles.Any()) return;
+
+            var wave = new Vehicle { Brand = "Honda", Model = "Wave Alpha 110", Year = 2019, Description = "Xe số phổ thông, bền bỉ, tiết kiệm xăng.", ImageUrl = "/uploads/vehicles/honda-wave-alpha.jpg" };
+            var exciter = new Vehicle { Brand = "Yamaha", Model = "Exciter 150", Year = 2021, Description = "Xe côn tay thể thao, động cơ mạnh mẽ.", ImageUrl = "/uploads/vehicles/yamaha-exciter-150.jpg" };
+            var airblade = new Vehicle { Brand = "Honda", Model = "Air Blade 125", Year = 2020, Description = "Xe tay ga đô thị, tiết kiệm nhiên liệu.", ImageUrl = "/uploads/vehicles/honda-airblade-125.jpg" };
+
+            context.Vehicles.AddRange(wave, exciter, airblade);
+            context.SaveChanges();
+
+            // Lấy sản phẩm theo tên để gắn tương thích (seed sau SeedProductCatalog nên đã có dữ liệu)
+            Product? P(string keyword) => context.Products.FirstOrDefault(p => p.Name.Contains(keyword));
+
+            var castrol = P("Castrol");
+            var motul = P("Motul");
+            var ircTire = P("IRC");
+            var michelin = P("Michelin");
+            var bugi = P("Bugi");
+            var locGio = P("Lọc gió");
+            var acquy = P("Ắc quy");
+
+            void Link(Vehicle v, Product? p, string? note)
+            {
+                if (p == null) return;
+                context.VehicleParts.Add(new VehiclePart { VehicleId = v.Id, ProductId = p.Id, Note = note });
+            }
+
+            // Honda Wave Alpha
+            Link(wave, castrol, "Thay định kỳ mỗi 1.500 - 2.000 km");
+            Link(wave, bugi, "Bugi tiêu chuẩn cho xe số");
+            Link(wave, ircTire, "Lốp sau phù hợp 70/90-17");
+            Link(wave, acquy, "Ắc quy 12V cho xe số");
+
+            // Yamaha Exciter 150
+            Link(exciter, motul, "Nhớt tổng hợp cho xe côn tay");
+            Link(exciter, bugi, "Bugi Iridium tăng hiệu suất");
+            Link(exciter, michelin, "Lốp bám đường cho xe thể thao");
+
+            // Honda Air Blade 125
+            Link(airblade, motul, "Nhớt cho xe tay ga");
+            Link(airblade, locGio, "Thay lọc gió định kỳ 10.000 km");
+            Link(airblade, michelin, "Lốp không săm cho tay ga");
+
+            context.SaveChanges();
+        }
+
+        // --- Lịch hẹn demo phục vụ chụp minh chứng mục Quản lý lịch hẹn ---
+        private static void SeedDemoAppointment(ApplicationDbContext context)
+        {
+            if (context.Appointments.Any()) return;
+
+            var customer = context.Customers.FirstOrDefault();
+
+            context.Appointments.Add(new Appointment
+            {
+                CustomerId = customer?.Id,
+                FullName = customer?.FullName ?? "Trần Văn An",
+                Phone = customer?.Phone ?? "0907654321",
+                VehicleInfo = "Honda Wave Alpha 2019",
+                ServiceType = "Thay nhớt định kỳ",
+                AppointmentDate = DateTime.Now.AddDays(1).Date.AddHours(9),
+                Notes = "Kiểm tra thêm phanh trước.",
+                Status = 0,
+                CreatedDate = DateTime.Now
+            });
             context.SaveChanges();
         }
     }

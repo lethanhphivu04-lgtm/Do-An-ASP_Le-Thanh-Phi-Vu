@@ -67,8 +67,11 @@ namespace CMS.Backend.Controllers
             ViewBag.LowStock = lowStock;
             ViewBag.PendingOrders = pending;
 
+            int pendingAppts = await _context.Appointments.CountAsync(a => a.Status == 0);
+
             var notifications = new List<string>();
             if (pending > 0) notifications.Add($"Có {pending} đơn hàng đang chờ duyệt.");
+            if (pendingAppts > 0) notifications.Add($"Có {pendingAppts} lịch hẹn gara chờ xác nhận.");
             if (lowStock > 0) notifications.Add($"Có {lowStock} sản phẩm sắp hết hàng (tồn < 10).");
             ViewBag.Notifications = notifications;
             ViewBag.NotifyCount = notifications.Count;

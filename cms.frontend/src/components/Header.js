@@ -33,6 +33,8 @@ function Header() {
                 <div className="d-flex align-items-center order-2 order-lg-3 gap-3">
                     <Link to="/" className="text-dark text-decoration-none d-none d-md-inline">Trang chủ</Link>
                     <Link to="/shop" className="text-dark text-decoration-none d-none d-md-inline">Cửa hàng</Link>
+                    <Link to="/lookup" className="text-dark text-decoration-none d-none d-md-inline">Tra cứu xe</Link>
+                    <Link to="/appointment" className="text-dark text-decoration-none d-none d-md-inline">Đặt lịch</Link>
                     <Link to="/blog" className="text-dark text-decoration-none d-none d-md-inline">Tin tức</Link>
 
                     <Link to="/cart" className="position-relative text-dark">

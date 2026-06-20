@@ -19,6 +19,8 @@ const routes = [
     ['product-detail', '/product/1'],
     ['blog', '/blog'],
     ['blog-detail', '/blog/1'],
+    ['vehicle-lookup', '/lookup'],
+    ['appointment', '/appointment'],
     ['cart', '/cart'],
     ['login', '/login'],
     ['register', '/register'],

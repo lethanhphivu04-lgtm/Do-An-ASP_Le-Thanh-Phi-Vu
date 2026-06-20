@@ -27,6 +27,11 @@ namespace CMS.Data
         // --- Phân hệ tài khoản quản trị ---
         public DbSet<User> Users { get; set; }
 
+        // --- Phân hệ mở rộng AutoCare: đặt lịch gara & tra cứu xe ↔ phụ tùng ---
+        public DbSet<Appointment> Appointments { get; set; }
+        public DbSet<Vehicle> Vehicles { get; set; }
+        public DbSet<VehiclePart> VehicleParts { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -40,6 +45,31 @@ namespace CMS.Data
             modelBuilder.Entity<User>()
                 .HasIndex(u => u.Username)
                 .IsUnique();
+
+            // Tránh xóa lan: xóa dòng xe không kéo theo xóa sản phẩm và ngược lại
+            modelBuilder.Entity<VehiclePart>()
+                .HasOne(vp => vp.Vehicle)
+                .WithMany(v => v.VehicleParts)
+                .HasForeignKey(vp => vp.VehicleId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<VehiclePart>()
+                .HasOne(vp => vp.Product)
+                .WithMany()
+                .HasForeignKey(vp => vp.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Không cho cùng một phụ tùng gắn trùng vào một dòng xe
+            modelBuilder.Entity<VehiclePart>()
+                .HasIndex(vp => new { vp.VehicleId, vp.ProductId })
+                .IsUnique();
+
+            // Xóa khách hàng không xóa lịch hẹn (giữ lại lịch sử) - chỉ gỡ liên kết
+            modelBuilder.Entity<Appointment>()
+                .HasOne(a => a.Customer)
+                .WithMany()
+                .HasForeignKey(a => a.CustomerId)
+                .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }
