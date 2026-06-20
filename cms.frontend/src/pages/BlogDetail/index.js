@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import postService from '../../services/postService';
-import { imageUrl } from '../../utils/imageUrl';
+import { imageUrl, onImgError } from '../../utils/imageUrl';
 
 function BlogDetail() {
     const { id } = useParams();
@@ -47,7 +47,7 @@ function BlogDetail() {
                     </div>
 
                     {post.imageUrl && (
-                        <img src={imageUrl(post.imageUrl)} alt={post.title} className="img-fluid rounded mb-4" />
+                        <img src={imageUrl(post.imageUrl)} alt={post.title} onError={onImgError} className="img-fluid rounded mb-4" />
                     )}
 
                     {post.summary && (

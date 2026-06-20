@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import { imageUrl, formatPrice } from '../utils/imageUrl';
+import { imageUrl, formatPrice, onImgError } from '../utils/imageUrl';
 
 function ProductCard({ product }) {
     const { addToCart } = useCart();
@@ -11,7 +11,7 @@ function ProductCard({ product }) {
         <div className="card h-100 shadow-sm border-0 product-card">
             <Link to={`/product/${product.id}`}>
                 <img src={imageUrl(product.imageUrl)} className="card-img-top" alt={product.name}
-                    style={{ height: 180, objectFit: 'cover' }} />
+                    onError={onImgError} style={{ height: 180, objectFit: 'cover' }} />
             </Link>
             <div className="card-body d-flex flex-column">
                 {product.isHot && <span className="badge bg-danger mb-1 align-self-start"><i className="fas fa-fire"></i> Bán chạy</span>}

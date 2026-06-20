@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
-import { imageUrl, formatPrice } from '../../utils/imageUrl';
+import { imageUrl, formatPrice, onImgError } from '../../utils/imageUrl';
 
 function Cart() {
     const { items, updateQuantity, removeFromCart, totalPrice } = useCart();
@@ -31,7 +31,7 @@ function Cart() {
                                         <tr key={item.id}>
                                             <td>
                                                 <div className="d-flex align-items-center">
-                                                    <img src={imageUrl(item.imageUrl)} alt={item.name}
+                                                    <img src={imageUrl(item.imageUrl)} alt={item.name} onError={onImgError}
                                                         style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 6 }} className="me-2" />
                                                     <span className="fw-semibold">{item.name}</span>
                                                 </div>

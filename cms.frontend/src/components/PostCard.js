@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { imageUrl } from '../utils/imageUrl';
+import { imageUrl, onImgError } from '../utils/imageUrl';
 
 function PostCard({ post }) {
     return (
         <div className="card h-100 shadow-sm border-0">
             <Link to={`/blog/${post.id}`}>
                 <img src={imageUrl(post.imageUrl)} className="card-img-top" alt={post.title}
-                    style={{ height: 170, objectFit: 'cover' }} />
+                    onError={onImgError} style={{ height: 170, objectFit: 'cover' }} />
             </Link>
             <div className="card-body d-flex flex-column">
                 {post.categoryName && <span className="badge bg-secondary mb-2 align-self-start">{post.categoryName}</span>}

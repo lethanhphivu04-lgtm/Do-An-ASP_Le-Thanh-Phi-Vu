@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import productService from '../../services/productService';
 import { useCart } from '../../context/CartContext';
-import { imageUrl, formatPrice } from '../../utils/imageUrl';
+import { imageUrl, formatPrice, onImgError } from '../../utils/imageUrl';
 
 function ProductDetail() {
     const { id } = useParams();
@@ -54,7 +54,7 @@ function ProductDetail() {
 
             <div className="row bg-white rounded shadow-sm p-4">
                 <div className="col-md-5">
-                    <img src={imageUrl(product.imageUrl)} alt={product.name} className="img-fluid rounded" />
+                    <img src={imageUrl(product.imageUrl)} alt={product.name} onError={onImgError} className="img-fluid rounded" />
                 </div>
                 <div className="col-md-7">
                     {product.isHot && <span className="badge bg-danger mb-2"><i className="fas fa-fire"></i> Bán chạy</span>}

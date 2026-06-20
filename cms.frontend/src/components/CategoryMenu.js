@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import categoryService from '../services/categoryService';
-import { imageUrl } from '../utils/imageUrl';
+import { imageUrl, onImgError } from '../utils/imageUrl';
 
 // Tầng danh mục ngành hàng dạng khối tròn có ảnh đại diện
 function CategoryMenu() {
@@ -22,7 +22,7 @@ function CategoryMenu() {
                         <Link to={`/shop?categoryId=${cat.id}`} className="text-decoration-none text-dark">
                             <div className="category-circle mx-auto mb-2"
                                 style={{ width: 110, height: 110, borderRadius: '50%', overflow: 'hidden', border: '3px solid #e9ecef' }}>
-                                <img src={imageUrl(cat.imageUrl)} alt={cat.name}
+                                <img src={imageUrl(cat.imageUrl)} alt={cat.name} onError={onImgError}
                                     style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             </div>
                             <div className="fw-semibold">{cat.name}</div>

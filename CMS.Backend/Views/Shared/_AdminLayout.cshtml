@@ -14,6 +14,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] · AutoCare Admin</title>
 
+    @* Đặt class dark trên <html> ngay lập tức để tránh nháy sáng khi tải trang *@
+    <script>if (localStorage.getItem('ac-dark') === '1') document.documentElement.classList.add('dark');</script>
+
     @* Bootstrap giữ lại cho các trang CRUD; Tailwind (prefix tw-) cho shell + dashboard *@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -31,10 +34,21 @@
         [x-cloak] { display: none !important; }
         /* Bù lại vài reset bị tắt preflight cho đẹp trong vùng Tailwind */
         .tw-scope * { box-sizing: border-box; }
+
+        /* Dark mode: override trực tiếp các lớp nền/chữ khi <html> có class .dark
+           (ổn định hơn dựa vào biến thể dark: của Tailwind Play CDN) */
+        html.dark body { background:#0f172a; }
+        html.dark .tw-bg-gray-100 { background-color:#0f172a !important; }
+        html.dark [class*="tw-bg-white"] { background-color:#1f2937 !important; }
+        html.dark [class*="tw-bg-gray-50"] { background-color:#111827 !important; }
+        html.dark .tw-text-gray-800, html.dark .tw-text-gray-700, html.dark .tw-text-gray-600 { color:#e5e7eb !important; }
+        html.dark .tw-text-gray-500, html.dark .tw-text-gray-400 { color:#9ca3af !important; }
+        html.dark [class*="tw-border-gray"], html.dark .tw-border { border-color:#374151 !important; }
+        html.dark .tw-divide-y > * { border-color:#374151 !important; }
     </style>
 </head>
 <body>
-<div class="tw-scope" x-data="adminShell()" :class="{ 'dark': dark }">
+<div class="tw-scope" x-data="adminShell()">
 <div class="tw-min-h-screen tw-bg-gray-100 dark:tw-bg-gray-900 tw-text-gray-800 dark:tw-text-gray-100 tw-transition-colors">
 
     @* ===== SIDEBAR ===== *@
@@ -158,13 +172,18 @@
 </div>
 </div>
 
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function adminShell() {
             return {
-                dark: localStorage.getItem('ac-dark') === '1',
+                dark: document.documentElement.classList.contains('dark'),
                 sidebarOpen: false,
-                toggleDark() { this.dark = !this.dark; localStorage.setItem('ac-dark', this.dark ? '1' : '0'); }
+                toggleDark() {
+                    this.dark = !this.dark;
+                    document.documentElement.classList.toggle('dark', this.dark);
+                    localStorage.setItem('ac-dark', this.dark ? '1' : '0');
+                }
             };
         }
     </script>
