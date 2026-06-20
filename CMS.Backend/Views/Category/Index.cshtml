@@ -5,34 +5,42 @@
     var counts = ViewBag.PostCounts as Dictionary<int, int> ?? new();
 }
 
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <div class="d-flex justify-content-between mb-3">
-            <h6 class="fw-bold m-0">Danh sách danh mục blog</h6>
-            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Thêm danh mục</a>
+<div class="ac-card">
+    <div class="ac-card-body">
+        <div class="tw-flex tw-justify-between tw-items-center tw-mb-4">
+            <h2 class="ac-card-title">Danh sách danh mục blog</h2>
+            <a asp-action="Create" class="ac-btn ac-btn-primary ac-btn-sm"><i class="fas fa-plus"></i> Thêm danh mục</a>
         </div>
-        <table class="table table-bordered table-hover align-middle">
-            <thead class="table-light">
-                <tr><th>#</th><th>Tên danh mục</th><th>Mô tả</th><th>Số bài viết</th><th style="width:160px">Thao tác</th></tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>@item.Id</td>
-                    <td class="fw-semibold">@item.Name</td>
-                    <td class="text-muted">@item.Description</td>
-                    <td><span class="badge bg-info">@(counts.ContainsKey(item.Id) ? counts[item.Id] : 0)</span></td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></a>
-                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa danh mục này?');">
-                            @Html.AntiForgeryToken()
-                            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
-                        </form>
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
+        <div class="tw-overflow-x-auto">
+            <table class="ac-table">
+                <thead>
+                    <tr><th>#</th><th>Tên danh mục</th><th>Mô tả</th><th>Số bài viết</th><th style="width:160px">Thao tác</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td class="tw-font-semibold">@item.Name</td>
+                        <td class="ac-muted">@item.Description</td>
+                        <td><span class="ac-badge ac-badge-info">@(counts.ContainsKey(item.Id) ? counts[item.Id] : 0)</span></td>
+                        <td>
+                            <div class="tw-flex tw-gap-1">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="ac-btn ac-btn-sm ac-btn-warning"><i class="fas fa-edit"></i></a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Xóa danh mục này?');">
+                                    @Html.AntiForgeryToken()
+                                    <button class="ac-btn ac-btn-sm ac-btn-danger"><i class="fas fa-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <p class="ac-muted tw-text-center tw-py-4 tw-mb-0">Chưa có danh mục nào.</p>
+        }
     </div>
 </div>

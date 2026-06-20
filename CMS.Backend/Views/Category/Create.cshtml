@@ -4,21 +4,23 @@
     ViewData["Title"] = "Thêm danh mục bài viết";
 }
 
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <form asp-action="Create" method="post" style="max-width:600px">
-            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
-            <div class="mb-3">
-                <label asp-for="Name" class="form-label">Tên danh mục</label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger small"></span>
+<div class="ac-card">
+    <div class="ac-card-body">
+        <form asp-action="Create" method="post" class="ac-form">
+            <div asp-validation-summary="ModelOnly" class="ac-error"></div>
+            <div class="ac-field">
+                <label asp-for="Name" class="ac-label">Tên danh mục</label>
+                <input asp-for="Name" class="ac-input" />
+                <span asp-validation-for="Name" class="ac-error"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="Description" class="form-label">Mô tả</label>
-                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <div class="ac-field">
+                <label asp-for="Description" class="ac-label">Mô tả</label>
+                <textarea asp-for="Description" class="ac-textarea" rows="3"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Lưu</button>
-            <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            <div class="ac-actions">
+                <button type="submit" class="ac-btn ac-btn-primary"><i class="fas fa-save"></i> Lưu</button>
+                <a asp-action="Index" class="ac-btn ac-btn-secondary">Hủy</a>
+            </div>
         </form>
     </div>
 </div>

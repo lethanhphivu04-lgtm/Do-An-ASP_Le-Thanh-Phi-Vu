@@ -45,6 +45,91 @@
         html.dark .tw-text-gray-500, html.dark .tw-text-gray-400 { color:#9ca3af !important; }
         html.dark [class*="tw-border-gray"], html.dark .tw-border { border-color:#374151 !important; }
         html.dark .tw-divide-y > * { border-color:#374151 !important; }
+
+        /* ===== Bộ component UI cho các trang CRUD (đồng bộ với Dashboard, hỗ trợ dark mode) ===== */
+        .ac-card { background:#fff; border:1px solid #e5e7eb; border-radius:.75rem; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+        html.dark .ac-card { background:#1f2937; border-color:#374151; }
+        .ac-card-body { padding:1.25rem; }
+        .ac-card-title { font-weight:600; font-size:.95rem; color:#1f2937; margin:0; }
+        html.dark .ac-card-title { color:#e5e7eb; }
+        .ac-muted { color:#6b7280; }
+        html.dark .ac-muted { color:#9ca3af; }
+
+        /* Nút */
+        .ac-btn { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; padding:.5rem .9rem; border-radius:.5rem; font-size:.875rem; font-weight:500; border:1px solid transparent; cursor:pointer; text-decoration:none; transition:.15s; line-height:1.2; }
+        .ac-btn:disabled { opacity:.6; cursor:not-allowed; }
+        .ac-btn-sm { padding:.3rem .55rem; font-size:.8rem; border-radius:.45rem; }
+        .ac-btn-primary { background:#2563eb; color:#fff; }
+        .ac-btn-primary:hover { background:#1d4ed8; color:#fff; }
+        .ac-btn-success { background:#16a34a; color:#fff; }
+        .ac-btn-success:hover { background:#15803d; color:#fff; }
+        .ac-btn-secondary { background:#e5e7eb; color:#374151; }
+        .ac-btn-secondary:hover { background:#d1d5db; color:#374151; }
+        html.dark .ac-btn-secondary { background:#374151; color:#e5e7eb; }
+        .ac-btn-outline { background:transparent; border-color:#d1d5db; color:#374151; }
+        .ac-btn-outline:hover { background:#f3f4f6; color:#111827; }
+        html.dark .ac-btn-outline { color:#d1d5db; border-color:#4b5563; }
+        html.dark .ac-btn-outline:hover { background:#374151; color:#fff; }
+        .ac-btn-warning { background:transparent; border-color:#f59e0b; color:#b45309; }
+        .ac-btn-warning:hover { background:#fffbeb; }
+        html.dark .ac-btn-warning { color:#fbbf24; }
+        .ac-btn-danger { background:transparent; border-color:#ef4444; color:#dc2626; }
+        .ac-btn-danger:hover { background:#fef2f2; }
+        html.dark .ac-btn-danger { color:#f87171; }
+
+        /* Bảng */
+        .ac-table { width:100%; border-collapse:collapse; }
+        .ac-table th { text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:#6b7280; padding:.65rem .75rem; border-bottom:1px solid #e5e7eb; background:#f9fafb; white-space:nowrap; }
+        .ac-table td { padding:.7rem .75rem; border-bottom:1px solid #f1f5f9; font-size:.9rem; vertical-align:middle; color:#374151; }
+        .ac-table tbody tr:hover td { background:#f9fafb; }
+        html.dark .ac-table th { background:#111827; color:#9ca3af; border-color:#374151; }
+        html.dark .ac-table td { border-color:#374151; color:#d1d5db; }
+        html.dark .ac-table tbody tr:hover td { background:#111827; }
+        .ac-thumb { width:48px; height:48px; object-fit:cover; border-radius:.5rem; }
+
+        /* Form */
+        .ac-label { display:block; font-size:.875rem; font-weight:500; margin-bottom:.35rem; color:#374151; }
+        html.dark .ac-label { color:#d1d5db; }
+        .ac-input, .ac-select, .ac-textarea { width:100%; padding:.55rem .75rem; border:1px solid #d1d5db; border-radius:.5rem; font-size:.9rem; background:#fff; color:#111827; transition:.15s; }
+        .ac-input:focus, .ac-select:focus, .ac-textarea:focus { outline:none; border-color:#2563eb; box-shadow:0 0 0 3px rgba(37,99,235,.15); }
+        html.dark .ac-input, html.dark .ac-select, html.dark .ac-textarea { background:#374151; border-color:#4b5563; color:#f3f4f6; }
+        .ac-input.input-error { border-color:#ef4444; }
+        .ac-help { font-size:.8rem; color:#6b7280; margin-top:.25rem; }
+        .ac-error { font-size:.8rem; color:#dc2626; margin-top:.25rem; display:block; }
+
+        /* Badge */
+        .ac-badge { display:inline-block; padding:.2rem .55rem; border-radius:9999px; font-size:.75rem; font-weight:600; }
+        .ac-badge-info { background:#dbeafe; color:#1d4ed8; }
+        .ac-badge-success { background:#dcfce7; color:#15803d; }
+        .ac-badge-warning { background:#fef3c7; color:#b45309; }
+        .ac-badge-secondary { background:#e5e7eb; color:#4b5563; }
+        .ac-badge-danger { background:#fee2e2; color:#b91c1c; }
+        html.dark .ac-badge-danger { background:#7f1d1d; color:#fecaca; }
+        html.dark .ac-badge-info { background:#1e3a8a; color:#bfdbfe; }
+        html.dark .ac-badge-success { background:#14532d; color:#bbf7d0; }
+        html.dark .ac-badge-warning { background:#78350f; color:#fde68a; }
+        html.dark .ac-badge-secondary { background:#374151; color:#d1d5db; }
+
+        /* Lưới tiện ích nhẹ cho form (không phụ thuộc Bootstrap) */
+        .ac-form { max-width:640px; }
+        .ac-row { display:flex; flex-wrap:wrap; gap:1rem; }
+        .ac-col { flex:1 1 0; min-width:200px; }
+        .ac-field { margin-bottom:1rem; }
+        .ac-actions { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.5rem; }
+
+        /* Phân trang */
+        .ac-pagination { display:flex; gap:.25rem; justify-content:center; flex-wrap:wrap; list-style:none; padding:0; margin:1rem 0 0; }
+        .ac-page { display:inline-flex; align-items:center; justify-content:center; min-width:2rem; height:2rem; padding:0 .5rem; border:1px solid #d1d5db; border-radius:.5rem; font-size:.85rem; color:#374151; text-decoration:none; }
+        .ac-page:hover { background:#f3f4f6; }
+        .ac-page-active { background:#2563eb; border-color:#2563eb; color:#fff; }
+        .ac-page-disabled { opacity:.45; pointer-events:none; }
+        html.dark .ac-page { color:#d1d5db; border-color:#4b5563; }
+        html.dark .ac-page:hover { background:#374151; }
+
+        /* Checkbox + inline label */
+        .ac-check { display:inline-flex; align-items:center; gap:.5rem; font-size:.9rem; color:#374151; cursor:pointer; }
+        html.dark .ac-check { color:#d1d5db; }
+        .ac-check input { width:1.05rem; height:1.05rem; accent-color:#2563eb; }
     </style>
 </head>
 <body>

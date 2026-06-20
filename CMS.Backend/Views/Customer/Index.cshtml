@@ -3,26 +3,32 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "Khách hàng";
 }
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <h6 class="fw-bold mb-3">Danh sách khách hàng (@Model.Count())</h6>
-        <table class="table table-bordered table-hover align-middle">
-            <thead class="table-light">
-                <tr><th>#</th><th>Họ tên</th><th>Email</th><th>Điện thoại</th><th>Số đơn</th><th style="width:100px">Thao tác</th></tr>
-            </thead>
-            <tbody>
-            @foreach (var c in Model)
-            {
-                <tr>
-                    <td>@c.Id</td>
-                    <td class="fw-semibold">@c.FullName</td>
-                    <td>@c.Email</td>
-                    <td>@c.Phone</td>
-                    <td><span class="badge bg-info">@(c.Orders?.Count ?? 0)</span></td>
-                    <td><a asp-action="Details" asp-route-id="@c.Id" class="btn btn-sm btn-outline-primary"><i class="fas fa-eye"></i></a></td>
-                </tr>
-            }
-            </tbody>
-        </table>
+<div class="ac-card">
+    <div class="ac-card-body">
+        <h2 class="ac-card-title tw-mb-4">Danh sách khách hàng (@Model.Count())</h2>
+        <div class="tw-overflow-x-auto">
+            <table class="ac-table">
+                <thead>
+                    <tr><th>#</th><th>Họ tên</th><th>Email</th><th>Điện thoại</th><th>Số đơn</th><th style="width:100px">Thao tác</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td>@c.Id</td>
+                        <td class="tw-font-semibold">@c.FullName</td>
+                        <td>@c.Email</td>
+                        <td>@c.Phone</td>
+                        <td><span class="ac-badge ac-badge-info">@(c.Orders?.Count ?? 0)</span></td>
+                        <td><a asp-action="Details" asp-route-id="@c.Id" class="ac-btn ac-btn-sm ac-btn-outline"><i class="fas fa-eye"></i></a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <p class="ac-muted tw-text-center tw-py-4 tw-mb-0">Chưa có khách hàng nào.</p>
+        }
     </div>
 </div>

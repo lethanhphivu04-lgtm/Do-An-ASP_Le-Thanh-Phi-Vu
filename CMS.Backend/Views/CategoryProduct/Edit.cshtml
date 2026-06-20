@@ -3,32 +3,34 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "Sửa ngành hàng";
 }
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" style="max-width:600px">
+<div class="ac-card">
+    <div class="ac-card-body">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" class="ac-form">
             <input type="hidden" asp-for="Id" />
             <input type="hidden" asp-for="ImageUrl" />
-            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
-            <div class="mb-3">
-                <label asp-for="Name" class="form-label">Tên ngành hàng</label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger small"></span>
+            <div asp-validation-summary="ModelOnly" class="ac-error"></div>
+            <div class="ac-field">
+                <label asp-for="Name" class="ac-label">Tên ngành hàng</label>
+                <input asp-for="Name" class="ac-input" />
+                <span asp-validation-for="Name" class="ac-error"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="Description" class="form-label">Mô tả</label>
-                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <div class="ac-field">
+                <label asp-for="Description" class="ac-label">Mô tả</label>
+                <textarea asp-for="Description" class="ac-textarea" rows="3"></textarea>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Ảnh đại diện</label>
-                <input type="file" name="imageFile" accept="image/*" class="form-control" />
+            <div class="ac-field">
+                <label class="ac-label">Ảnh đại diện</label>
+                <input type="file" name="imageFile" accept="image/*" class="ac-input" />
                 @if (!string.IsNullOrEmpty(Model.ImageUrl))
                 {
-                    <img src="@Model.ImageUrl" class="img-fluid mt-2 rounded" style="max-height:120px" />
-                    <div class="form-text">Để trống nếu giữ ảnh hiện tại.</div>
+                    <img src="@Model.ImageUrl" class="tw-mt-2 tw-rounded-lg" style="max-height:120px" />
+                    <div class="ac-help">Để trống nếu giữ ảnh hiện tại.</div>
                 }
             </div>
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Cập nhật</button>
-            <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            <div class="ac-actions">
+                <button type="submit" class="ac-btn ac-btn-primary"><i class="fas fa-save"></i> Cập nhật</button>
+                <a asp-action="Index" class="ac-btn ac-btn-secondary">Hủy</a>
+            </div>
         </form>
     </div>
 </div>

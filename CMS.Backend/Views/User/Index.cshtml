@@ -3,37 +3,41 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "Tài khoản quản trị";
 }
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <div class="d-flex justify-content-between mb-3">
-            <h6 class="fw-bold m-0">Danh sách tài khoản nội bộ</h6>
-            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Thêm tài khoản</a>
+<div class="ac-card">
+    <div class="ac-card-body">
+        <div class="tw-flex tw-justify-between tw-items-center tw-mb-4">
+            <h2 class="ac-card-title">Danh sách tài khoản nội bộ</h2>
+            <a asp-action="Create" class="ac-btn ac-btn-primary ac-btn-sm"><i class="fas fa-user-plus"></i> Thêm tài khoản</a>
         </div>
-        <table class="table table-bordered table-hover align-middle">
-            <thead class="table-light">
-                <tr><th>#</th><th>Tên đăng nhập</th><th>Họ tên</th><th>Vai trò</th><th style="width:140px">Thao tác</th></tr>
-            </thead>
-            <tbody>
-            @foreach (var u in Model)
-            {
-                <tr>
-                    <td>@u.Id</td>
-                    <td class="fw-semibold">@u.Username</td>
-                    <td>@u.FullName</td>
-                    <td>
-                        @if (u.Role == "Admin") { <span class="badge bg-danger">Quản trị viên</span> }
-                        else { <span class="badge bg-secondary">Biên tập viên</span> }
-                    </td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></a>
-                        <form asp-action="Delete" asp-route-id="@u.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa tài khoản này?');">
-                            @Html.AntiForgeryToken()
-                            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
-                        </form>
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
+        <div class="tw-overflow-x-auto">
+            <table class="ac-table">
+                <thead>
+                    <tr><th>#</th><th>Tên đăng nhập</th><th>Họ tên</th><th>Vai trò</th><th style="width:120px">Thao tác</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>@u.Id</td>
+                        <td class="tw-font-semibold">@u.Username</td>
+                        <td>@u.FullName</td>
+                        <td>
+                            @if (u.Role == "Admin") { <span class="ac-badge ac-badge-danger">Quản trị viên</span> }
+                            else { <span class="ac-badge ac-badge-secondary">Biên tập viên</span> }
+                        </td>
+                        <td>
+                            <div class="tw-flex tw-gap-1">
+                                <a asp-action="Edit" asp-route-id="@u.Id" class="ac-btn ac-btn-sm ac-btn-warning"><i class="fas fa-edit"></i></a>
+                                <form asp-action="Delete" asp-route-id="@u.Id" method="post" onsubmit="return confirm('Xóa tài khoản này?');">
+                                    @Html.AntiForgeryToken()
+                                    <button class="ac-btn ac-btn-sm ac-btn-danger"><i class="fas fa-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>

@@ -3,35 +3,37 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "Thêm dòng xe";
 }
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <form asp-action="Create" method="post" enctype="multipart/form-data" style="max-width:600px">
-            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
-            <div class="mb-3">
-                <label asp-for="Brand" class="form-label">Hãng xe</label>
-                <input asp-for="Brand" class="form-control" placeholder="Honda, Yamaha, Toyota..." />
-                <span asp-validation-for="Brand" class="text-danger small"></span>
+<div class="ac-card">
+    <div class="ac-card-body">
+        <form asp-action="Create" method="post" enctype="multipart/form-data" class="ac-form">
+            <div asp-validation-summary="ModelOnly" class="ac-error"></div>
+            <div class="ac-field">
+                <label asp-for="Brand" class="ac-label">Hãng xe</label>
+                <input asp-for="Brand" class="ac-input" placeholder="Honda, Yamaha, Toyota..." />
+                <span asp-validation-for="Brand" class="ac-error"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="Model" class="form-label">Dòng xe</label>
-                <input asp-for="Model" class="form-control" placeholder="Wave Alpha 110, Exciter 150..." />
-                <span asp-validation-for="Model" class="text-danger small"></span>
+            <div class="ac-field">
+                <label asp-for="Model" class="ac-label">Dòng xe</label>
+                <input asp-for="Model" class="ac-input" placeholder="Wave Alpha 110, Exciter 150..." />
+                <span asp-validation-for="Model" class="ac-error"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="Year" class="form-label">Năm sản xuất</label>
-                <input asp-for="Year" type="number" class="form-control" placeholder="2020" />
-                <span asp-validation-for="Year" class="text-danger small"></span>
+            <div class="ac-field">
+                <label asp-for="Year" class="ac-label">Năm sản xuất</label>
+                <input asp-for="Year" type="number" class="ac-input" placeholder="2020" />
+                <span asp-validation-for="Year" class="ac-error"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="Description" class="form-label">Mô tả</label>
-                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <div class="ac-field">
+                <label asp-for="Description" class="ac-label">Mô tả</label>
+                <textarea asp-for="Description" class="ac-textarea" rows="3"></textarea>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Ảnh đại diện</label>
-                <input type="file" name="imageFile" accept="image/*" class="form-control" />
+            <div class="ac-field">
+                <label class="ac-label">Ảnh đại diện</label>
+                <input type="file" name="imageFile" accept="image/*" class="ac-input" />
             </div>
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Lưu</button>
-            <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            <div class="ac-actions">
+                <button type="submit" class="ac-btn ac-btn-primary"><i class="fas fa-save"></i> Lưu</button>
+                <a asp-action="Index" class="ac-btn ac-btn-secondary">Hủy</a>
+            </div>
         </form>
     </div>
 </div>

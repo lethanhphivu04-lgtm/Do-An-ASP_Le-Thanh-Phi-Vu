@@ -4,38 +4,40 @@
     ViewData["Title"] = $"Lịch hẹn #{Model.Id}";
     string[] statusText = { "Chờ xác nhận", "Đã xác nhận", "Đã hoàn tất", "Đã hủy" };
 }
-<div class="row">
-    <div class="col-md-8">
-        <div class="card border-0 shadow-sm">
-            <div class="card-body">
-                <h6 class="fw-bold mb-3">Thông tin lịch hẹn</h6>
-                <dl class="row mb-0">
-                    <dt class="col-sm-3">Khách hàng</dt><dd class="col-sm-9">@Model.FullName</dd>
-                    <dt class="col-sm-3">Điện thoại</dt><dd class="col-sm-9">@Model.Phone</dd>
-                    <dt class="col-sm-3">Thông tin xe</dt><dd class="col-sm-9">@Model.VehicleInfo</dd>
-                    <dt class="col-sm-3">Loại dịch vụ</dt><dd class="col-sm-9">@Model.ServiceType</dd>
-                    <dt class="col-sm-3">Ngày giờ hẹn</dt><dd class="col-sm-9">@Model.AppointmentDate.ToString("dd/MM/yyyy HH:mm")</dd>
-                    <dt class="col-sm-3">Ngày tạo</dt><dd class="col-sm-9">@Model.CreatedDate.ToString("dd/MM/yyyy HH:mm")</dd>
-                    @if (!string.IsNullOrEmpty(Model.Notes))
-                    {
-                        <dt class="col-sm-3">Ghi chú</dt><dd class="col-sm-9">@Model.Notes</dd>
-                    }
-                    @if (Model.Customer != null)
-                    {
-                        <dt class="col-sm-3">Tài khoản</dt><dd class="col-sm-9">@Model.Customer.Email</dd>
-                    }
-                </dl>
+<div class="ac-row">
+    <div class="ac-col" style="flex:2 1 0">
+        <div class="ac-card">
+            <div class="ac-card-body">
+                <h2 class="ac-card-title tw-mb-4">Thông tin lịch hẹn</h2>
+                <table class="ac-table">
+                    <tbody>
+                        <tr><th style="width:160px">Khách hàng</th><td>@Model.FullName</td></tr>
+                        <tr><th>Điện thoại</th><td>@Model.Phone</td></tr>
+                        <tr><th>Thông tin xe</th><td>@Model.VehicleInfo</td></tr>
+                        <tr><th>Loại dịch vụ</th><td>@Model.ServiceType</td></tr>
+                        <tr><th>Ngày giờ hẹn</th><td>@Model.AppointmentDate.ToString("dd/MM/yyyy HH:mm")</td></tr>
+                        <tr><th>Ngày tạo</th><td>@Model.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td></tr>
+                        @if (!string.IsNullOrEmpty(Model.Notes))
+                        {
+                            <tr><th>Ghi chú</th><td>@Model.Notes</td></tr>
+                        }
+                        @if (Model.Customer != null)
+                        {
+                            <tr><th>Tài khoản</th><td>@Model.Customer.Email</td></tr>
+                        }
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="card border-0 shadow-sm mb-3">
-            <div class="card-body">
-                <h6 class="fw-bold">Cập nhật trạng thái</h6>
+    <div class="ac-col">
+        <div class="ac-card tw-mb-4">
+            <div class="ac-card-body">
+                <h2 class="ac-card-title tw-mb-3">Cập nhật trạng thái</h2>
                 <form asp-action="UpdateStatus" method="post">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <select name="status" class="form-select mb-2">
+                    <select name="status" class="ac-select tw-mb-3">
                         @for (int i = 0; i < statusText.Length; i++)
                         {
                             if (i == Model.Status)
@@ -48,19 +50,19 @@
                             }
                         }
                     </select>
-                    <button type="submit" class="btn btn-primary btn-sm w-100"><i class="fas fa-save"></i> Lưu trạng thái</button>
+                    <button type="submit" class="ac-btn ac-btn-primary tw-w-full"><i class="fas fa-save"></i> Lưu trạng thái</button>
                 </form>
             </div>
         </div>
-        <div class="card border-0 shadow-sm">
-            <div class="card-body">
+        <div class="ac-card">
+            <div class="ac-card-body">
                 <form asp-action="Delete" method="post" onsubmit="return confirm('Xóa lịch hẹn này?');">
                     @Html.AntiForgeryToken()
                     <input type="hidden" name="id" value="@Model.Id" />
-                    <button type="submit" class="btn btn-outline-danger btn-sm w-100"><i class="fas fa-trash"></i> Xóa lịch hẹn</button>
+                    <button type="submit" class="ac-btn ac-btn-danger tw-w-full"><i class="fas fa-trash"></i> Xóa lịch hẹn</button>
                 </form>
             </div>
         </div>
-        <a asp-action="Index" class="btn btn-secondary btn-sm mt-3">Quay lại danh sách</a>
+        <a asp-action="Index" class="ac-btn ac-btn-secondary ac-btn-sm tw-mt-4">Quay lại danh sách</a>
     </div>
 </div>

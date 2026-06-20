@@ -3,33 +3,35 @@
     Layout = "_AdminLayout";
     ViewData["Title"] = "Thêm tài khoản quản trị";
 }
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <form asp-action="Create" method="post" style="max-width:560px">
-            <div asp-validation-summary="ModelOnly" class="text-danger small"></div>
-            <div class="mb-3">
-                <label asp-for="Username" class="form-label"></label>
-                <input asp-for="Username" class="form-control" />
-                <span asp-validation-for="Username" class="text-danger small"></span>
+<div class="ac-card">
+    <div class="ac-card-body">
+        <form asp-action="Create" method="post" class="ac-form" style="max-width:560px">
+            <div asp-validation-summary="ModelOnly" class="ac-error"></div>
+            <div class="ac-field">
+                <label asp-for="Username" class="ac-label"></label>
+                <input asp-for="Username" class="ac-input" />
+                <span asp-validation-for="Username" class="ac-error"></span>
             </div>
-            <div class="mb-3">
-                <label asp-for="FullName" class="form-label"></label>
-                <input asp-for="FullName" class="form-control" />
+            <div class="ac-field">
+                <label asp-for="FullName" class="ac-label"></label>
+                <input asp-for="FullName" class="ac-input" />
             </div>
-            <div class="mb-3">
-                <label asp-for="Role" class="form-label"></label>
-                <select asp-for="Role" class="form-select">
+            <div class="ac-field">
+                <label asp-for="Role" class="ac-label"></label>
+                <select asp-for="Role" class="ac-select">
                     <option value="Editor">Biên tập viên (Editor)</option>
                     <option value="Admin">Quản trị viên (Admin)</option>
                 </select>
             </div>
-            <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
-                <input asp-for="Password" class="form-control" />
-                <span asp-validation-for="Password" class="text-danger small"></span>
+            <div class="ac-field">
+                <label asp-for="Password" class="ac-label"></label>
+                <input asp-for="Password" class="ac-input" />
+                <span asp-validation-for="Password" class="ac-error"></span>
             </div>
-            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Lưu</button>
-            <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+            <div class="ac-actions">
+                <button type="submit" class="ac-btn ac-btn-primary"><i class="fas fa-save"></i> Lưu</button>
+                <a asp-action="Index" class="ac-btn ac-btn-secondary">Hủy</a>
+            </div>
         </form>
     </div>
 </div>

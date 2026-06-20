@@ -2,53 +2,57 @@
 @{
     var isEdit = Model.Id != 0;
 }
-<div asp-validation-summary="ModelOnly" class="text-danger small"></div>
-<div class="row">
-    <div class="col-md-8">
-        <div class="mb-3">
-            <label asp-for="Name" class="form-label">Tên sản phẩm</label>
-            <input asp-for="Name" class="form-control" />
-            <span asp-validation-for="Name" class="text-danger small"></span>
+<div asp-validation-summary="ModelOnly" class="ac-error"></div>
+<div class="ac-row">
+    <div class="ac-col" style="flex:2 1 0">
+        <div class="ac-field">
+            <label asp-for="Name" class="ac-label">Tên sản phẩm</label>
+            <input asp-for="Name" class="ac-input" />
+            <span asp-validation-for="Name" class="ac-error"></span>
         </div>
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label">Mô tả</label>
-            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+        <div class="ac-field">
+            <label asp-for="Description" class="ac-label">Mô tả</label>
+            <textarea asp-for="Description" class="ac-textarea" rows="4"></textarea>
         </div>
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label asp-for="Price" class="form-label">Giá (₫)</label>
-                <input asp-for="Price" class="form-control" type="number" step="1000" min="0" />
-                <span asp-validation-for="Price" class="text-danger small"></span>
+        <div class="ac-row">
+            <div class="ac-col ac-field">
+                <label asp-for="Price" class="ac-label">Giá (₫)</label>
+                <input asp-for="Price" class="ac-input" type="number" step="1000" min="0" />
+                <span asp-validation-for="Price" class="ac-error"></span>
             </div>
-            <div class="col-md-6 mb-3">
-                <label asp-for="StockQuantity" class="form-label">Tồn kho</label>
-                <input asp-for="StockQuantity" class="form-control" type="number" min="0" />
-                <span asp-validation-for="StockQuantity" class="text-danger small"></span>
+            <div class="ac-col ac-field">
+                <label asp-for="StockQuantity" class="ac-label">Tồn kho</label>
+                <input asp-for="StockQuantity" class="ac-input" type="number" min="0" />
+                <span asp-validation-for="StockQuantity" class="ac-error"></span>
             </div>
         </div>
-        <div class="form-check mb-3">
-            <input asp-for="IsHot" class="form-check-input" />
-            <label asp-for="IsHot" class="form-check-label">Sản phẩm bán chạy / nổi bật (hiển thị ở khu Hot trang chủ)</label>
+        <div class="ac-field">
+            <label class="ac-check">
+                <input asp-for="IsHot" type="checkbox" />
+                <span>Sản phẩm bán chạy / nổi bật (hiển thị ở khu Hot trang chủ)</span>
+            </label>
         </div>
     </div>
-    <div class="col-md-4">
-        <div class="mb-3">
-            <label asp-for="CategoryProductId" class="form-label">Ngành hàng</label>
-            <select asp-for="CategoryProductId" asp-items="ViewBag.Categories" class="form-select">
+    <div class="ac-col">
+        <div class="ac-field">
+            <label asp-for="CategoryProductId" class="ac-label">Ngành hàng</label>
+            <select asp-for="CategoryProductId" asp-items="ViewBag.Categories" class="ac-select">
                 <option value="">-- Chọn ngành hàng --</option>
             </select>
-            <span asp-validation-for="CategoryProductId" class="text-danger small"></span>
+            <span asp-validation-for="CategoryProductId" class="ac-error"></span>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Ảnh sản phẩm</label>
-            <input type="file" name="imageFile" accept="image/*" class="form-control" />
+        <div class="ac-field">
+            <label class="ac-label">Ảnh sản phẩm</label>
+            <input type="file" name="imageFile" accept="image/*" class="ac-input" />
             @if (!string.IsNullOrEmpty(Model.ImageUrl))
             {
-                <img src="@Model.ImageUrl" class="img-fluid mt-2 rounded" style="max-height:140px" />
-                <div class="form-text">Để trống nếu giữ ảnh hiện tại.</div>
+                <img src="@Model.ImageUrl" class="tw-mt-2 tw-rounded-lg" style="max-height:140px" />
+                <div class="ac-help">Để trống nếu giữ ảnh hiện tại.</div>
             }
         </div>
     </div>
 </div>
-<button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> @(isEdit ? "Cập nhật" : "Thêm sản phẩm")</button>
-<a asp-action="Index" class="btn btn-secondary">Hủy</a>
+<div class="ac-actions">
+    <button type="submit" class="ac-btn ac-btn-primary"><i class="fas fa-save"></i> @(isEdit ? "Cập nhật" : "Thêm sản phẩm")</button>
+    <a asp-action="Index" class="ac-btn ac-btn-secondary">Hủy</a>
+</div>

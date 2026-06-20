@@ -5,58 +5,53 @@
     ViewData["Title"] = "Quản lý bài viết";
 }
 
-<div class="card border-0 shadow-sm">
-    <div class="card-body">
-        <div class="d-flex justify-content-between mb-3">
-            <h6 class="fw-bold m-0">Danh sách bài viết (@Model.TotalItems bài)</h6>
-            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Viết bài mới</a>
+<div class="ac-card">
+    <div class="ac-card-body">
+        <div class="tw-flex tw-justify-between tw-items-center tw-mb-4">
+            <h2 class="ac-card-title">Danh sách bài viết (@Model.TotalItems bài)</h2>
+            <a asp-action="Create" class="ac-btn ac-btn-primary ac-btn-sm"><i class="fas fa-plus"></i> Viết bài mới</a>
         </div>
-        <table class="table table-bordered table-hover align-middle">
-            <thead class="table-light">
-                <tr><th style="width:80px">Ảnh</th><th>Tiêu đề</th><th>Danh mục</th><th>Ngày đăng</th><th style="width:140px">Thao tác</th></tr>
-            </thead>
-            <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @if (!string.IsNullOrEmpty(item.ImageUrl))
-                        {
-                            <img src="@item.ImageUrl" style="width:60px;height:45px;object-fit:cover;border-radius:4px" />
-                        }
-                        else { <span class="text-muted small">—</span> }
-                    </td>
-                    <td class="fw-semibold">@item.Title</td>
-                    <td><span class="badge bg-secondary">@item.Category?.Name</span></td>
-                    <td class="text-muted small">@item.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
-                    <td>
-                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning"><i class="fas fa-edit"></i></a>
-                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa bài viết này?');">
-                            @Html.AntiForgeryToken()
-                            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></button>
-                        </form>
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-
-        @* Phân trang *@
-        <nav>
-            <ul class="pagination pagination-sm justify-content-center mb-0">
-                <li class="page-item @(Model.HasPreviousPage ? "" : "disabled")">
-                    <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageIndex - 1)">«</a>
-                </li>
-                @for (int i = 1; i <= Model.TotalPages; i++)
+        <div class="tw-overflow-x-auto">
+            <table class="ac-table">
+                <thead>
+                    <tr><th style="width:80px">Ảnh</th><th>Tiêu đề</th><th>Danh mục</th><th>Ngày đăng</th><th style="width:120px">Thao tác</th></tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model)
                 {
-                    <li class="page-item @(i == Model.PageIndex ? "active" : "")">
-                        <a class="page-link" asp-action="Index" asp-route-page="@i">@i</a>
-                    </li>
+                    <tr>
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" style="width:60px;height:45px;object-fit:cover;border-radius:6px" />
+                            }
+                            else { <span class="ac-muted">—</span> }
+                        </td>
+                        <td class="tw-font-semibold">@item.Title</td>
+                        <td><span class="ac-badge ac-badge-secondary">@item.Category?.Name</span></td>
+                        <td class="ac-muted">@item.CreatedDate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            <div class="tw-flex tw-gap-1">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="ac-btn ac-btn-sm ac-btn-warning"><i class="fas fa-edit"></i></a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Xóa bài viết này?');">
+                                    @Html.AntiForgeryToken()
+                                    <button class="ac-btn ac-btn-sm ac-btn-danger"><i class="fas fa-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
                 }
-                <li class="page-item @(Model.HasNextPage ? "" : "disabled")">
-                    <a class="page-link" asp-action="Index" asp-route-page="@(Model.PageIndex + 1)">»</a>
-                </li>
-            </ul>
-        </nav>
+                </tbody>
+            </table>
+        </div>
+
+        <ul class="ac-pagination">
+            <li><a class="ac-page @(Model.HasPreviousPage ? "" : "ac-page-disabled")" asp-action="Index" asp-route-page="@(Model.PageIndex - 1)">«</a></li>
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li><a class="ac-page @(i == Model.PageIndex ? "ac-page-active" : "")" asp-action="Index" asp-route-page="@i">@i</a></li>
+            }
+            <li><a class="ac-page @(Model.HasNextPage ? "" : "ac-page-disabled")" asp-action="Index" asp-route-page="@(Model.PageIndex + 1)">»</a></li>
+        </ul>
     </div>
 </div>
