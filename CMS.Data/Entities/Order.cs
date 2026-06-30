@@ -16,6 +16,9 @@ namespace CMS.Data.Entities
         // 0: Chờ duyệt | 1: Đang giao | 2: Đã hoàn tất
         public int Status { get; set; } = 0;
 
+        // 0: Thanh toán khi nhận hàng (COD) | 1: Chuyển khoản ngân hàng
+        public int PaymentMethod { get; set; } = 0;
+
         public string? Notes { get; set; }
 
         [ForeignKey("CustomerId")]

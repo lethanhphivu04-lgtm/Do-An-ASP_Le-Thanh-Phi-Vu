@@ -8,24 +8,55 @@ function ProductCard({ product }) {
     const outOfStock = product.stockQuantity <= 0;
 
     return (
-        <div className="card h-100 shadow-sm border-0 product-card">
-            <Link to={`/product/${product.id}`}>
-                <img src={imageUrl(product.imageUrl)} className="card-img-top" alt={product.name}
-                    onError={onImgError} style={{ height: 180, objectFit: 'cover' }} />
+        <article className="product-card">
+            {/* Image */}
+            <Link to={`/product/${product.id}`} className="product-card__img-wrap" tabIndex="-1" aria-hidden="true">
+                <img
+                    src={imageUrl(product.imageUrl)}
+                    alt={product.name}
+                    onError={onImgError}
+                    loading="lazy"
+                    width="400"
+                    height="300"
+                />
             </Link>
-            <div className="card-body d-flex flex-column">
-                {product.isHot && <span className="badge bg-danger mb-1 align-self-start"><i className="fas fa-fire"></i> Bán chạy</span>}
-                <Link to={`/product/${product.id}`} className="text-decoration-none text-dark">
-                    <h6 className="card-title" style={{ minHeight: 42 }}>{product.name}</h6>
-                </Link>
-                <div className="text-muted small mb-2">{product.categoryProductName}</div>
-                <div className="fw-bold text-primary fs-5 mt-auto">{formatPrice(product.price)}</div>
-                <button className="btn btn-sm btn-outline-primary mt-2" disabled={outOfStock}
-                    onClick={() => addToCart(product, 1)}>
-                    {outOfStock ? 'Hết hàng' : <><i className="fas fa-cart-plus"></i> Thêm vào giỏ</>}
-                </button>
+
+            {/* Badges */}
+            <div className="product-card__badge">
+                {product.isHot && (
+                    <span className="badge badge-hot">
+                        <i className="fas fa-fire me-1" aria-hidden="true"></i>BÁN CHẠY
+                    </span>
+                )}
+                {product.isNew && !product.isHot && (
+                    <span className="badge badge-new">MỚI</span>
+                )}
+                {outOfStock && (
+                    <span className="badge badge-out">HẾT HÀNG</span>
+                )}
             </div>
-        </div>
+
+            {/* Body */}
+            <div className="product-card__body">
+                <div className="product-card__cat">{product.categoryProductName}</div>
+                <Link to={`/product/${product.id}`} className="product-card__name" style={{ textDecoration: 'none' }}>
+                    {product.name}
+                </Link>
+
+                <div className="product-card__footer">
+                    <span className="product-card__price">{formatPrice(product.price)}</span>
+                    <button
+                        className="product-card__add"
+                        disabled={outOfStock}
+                        onClick={() => addToCart(product, 1)}
+                        aria-label={outOfStock ? 'Hết hàng' : `Thêm ${product.name} vào giỏ hàng`}
+                        title={outOfStock ? 'Hết hàng' : 'Thêm vào giỏ'}
+                    >
+                        <i className={`fas ${outOfStock ? 'fa-ban' : 'fa-cart-plus'}`} aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </article>
     );
 }
 

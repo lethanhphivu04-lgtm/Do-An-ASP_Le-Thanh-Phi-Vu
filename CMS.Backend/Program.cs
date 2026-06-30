@@ -24,6 +24,9 @@ builder.Services.AddScoped<CMS.Backend.Helpers.IFileUploadService, CMS.Backend.H
 // Dịch vụ gửi email (SMTP nếu cấu hình, ngược lại lưu file demo)
 builder.Services.AddScoped<CMS.Backend.Services.IEmailService, CMS.Backend.Services.EmailService>();
 
+// Bộ nhớ đệm trong RAM: lưu tạm mã OTP đăng ký (tự hết hạn, không cần bảng CSDL)
+builder.Services.AddMemoryCache();
+
 // CORS: cho phép ứng dụng ReactJS (chạy cổng khác) gọi Web API
 const string ReactCorsPolicy = "AllowReactApp";
 builder.Services.AddCors(options =>
@@ -45,7 +48,20 @@ builder.Services.AddControllersWithViews()
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo { Title = "AutoCare API", Version = "v1" });
+    c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+    {
+        Title = "AutoCare API",
+        Version = "v1",
+        Description = "Web API phục vụ ứng dụng ReactJS AutoCare: sản phẩm/phụ tùng, danh mục, bài viết, "
+                    + "khách hàng (đăng ký/đăng nhập/social), đơn hàng, đặt lịch gara theo khung giờ, "
+                    + "tra cứu xe ↔ phụ tùng tương thích và \"Xe của tôi\".",
+        Contact = new Microsoft.OpenApi.Models.OpenApiContact { Name = "AutoCare - Đồ án ASP.NET" }
+    });
+
+    // Nạp mô tả từ XML doc comments (///) để Swagger UI hiển thị summary cho từng endpoint
+    var xmlFile = $"{System.Reflection.Assembly.GetExecutingAssembly().GetName().Name}.xml";
+    var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+    if (File.Exists(xmlPath)) c.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);
 });
 
 var app = builder.Build();
@@ -58,21 +74,34 @@ using (var scope = app.Services.CreateScope())
 }
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+// Swagger UI luôn bật (kể cả Production) để dễ demo / chấm điểm. Truy cập tại /swagger
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    // Swagger UI chỉ bật ở môi trường phát triển
-    app.UseSwagger();
-    app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "AutoCare API v1"));
-}
-else
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "AutoCare API v1");
+    c.DocumentTitle = "AutoCare API · Swagger UI";
+});
+
+if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// KHÔNG ép chuyển HTTPS ở môi trường dev: ReactJS gọi qua HTTP (http://localhost:5219)
+// để khỏi cần cài chứng chỉ dev. Nếu bật dòng này, request HTTP bị 307 sang HTTPS và
+// mất header CORS -> trình duyệt chặn -> "Đăng ký/Đăng nhập thất bại".
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 app.UseRouting();
+
+// Phục vụ file tĩnh trong wwwroot (ảnh upload tại /uploads/...). Cần thiết để
+// ảnh sản phẩm/dòng xe/bài viết thêm sau lúc build hiển thị được (MapStaticAssets
+// chỉ phục vụ file có sẵn lúc build).
+app.UseStaticFiles();
 
 app.UseCors(ReactCorsPolicy);   // Mở CORS cho ReactJS (đặt sau UseRouting, trước Auth)
 

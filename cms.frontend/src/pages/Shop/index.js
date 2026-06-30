@@ -76,10 +76,18 @@ function Shop() {
 
                             <h6 className="fw-bold">Khoảng giá (₫)</h6>
                             <div className="d-flex gap-2 mb-2">
-                                <input type="number" className="form-control form-control-sm" placeholder="Từ"
-                                    value={minPrice} onChange={(e) => setMinPrice(e.target.value)} min="0" />
-                                <input type="number" className="form-control form-control-sm" placeholder="Đến"
-                                    value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} min="0" />
+                                <div className="flex-fill">
+                                    <label htmlFor="price-min" className="visually-hidden">Giá từ</label>
+                                    <input id="price-min" type="number" className="form-control form-control-sm"
+                                        placeholder="Từ" value={minPrice}
+                                        onChange={(e) => setMinPrice(e.target.value)} min="0" />
+                                </div>
+                                <div className="flex-fill">
+                                    <label htmlFor="price-max" className="visually-hidden">Giá đến</label>
+                                    <input id="price-max" type="number" className="form-control form-control-sm"
+                                        placeholder="Đến" value={maxPrice}
+                                        onChange={(e) => setMaxPrice(e.target.value)} min="0" />
+                                </div>
                             </div>
                             <button className="btn btn-outline-secondary btn-sm w-100" onClick={clearFilters}>
                                 <i className="fas fa-rotate-left"></i> Xóa bộ lọc

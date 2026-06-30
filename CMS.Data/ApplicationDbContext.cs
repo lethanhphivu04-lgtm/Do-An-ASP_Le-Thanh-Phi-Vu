@@ -29,8 +29,10 @@ namespace CMS.Data
 
         // --- Phân hệ mở rộng AutoCare: đặt lịch gara & tra cứu xe ↔ phụ tùng ---
         public DbSet<Appointment> Appointments { get; set; }
+        public DbSet<AppointmentSlot> AppointmentSlots { get; set; }
         public DbSet<Vehicle> Vehicles { get; set; }
         public DbSet<VehiclePart> VehicleParts { get; set; }
+        public DbSet<CustomerVehicle> CustomerVehicles { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -70,6 +72,20 @@ namespace CMS.Data
                 .WithMany()
                 .HasForeignKey(a => a.CustomerId)
                 .OnDelete(DeleteBehavior.SetNull);
+
+            // Xóa khung giờ không xóa lịch hẹn đã đặt vào đó - chỉ gỡ liên kết
+            modelBuilder.Entity<Appointment>()
+                .HasOne(a => a.AppointmentSlot)
+                .WithMany(s => s.Appointments)
+                .HasForeignKey(a => a.AppointmentSlotId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            // Xóa khách hàng kéo theo xóa các xe đã lưu của khách đó
+            modelBuilder.Entity<CustomerVehicle>()
+                .HasOne(cv => cv.Customer)
+                .WithMany()
+                .HasForeignKey(cv => cv.CustomerId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

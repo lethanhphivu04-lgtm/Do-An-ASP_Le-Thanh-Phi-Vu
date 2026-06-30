@@ -19,7 +19,9 @@ namespace CMS.Backend.Data
             SeedDemoCustomer(context);
             SeedDemoOrder(context);
             SeedVehicles(context);
+            SeedAppointmentSlots(context);
             SeedDemoAppointment(context);
+            SeedCustomerVehicles(context);
         }
 
         // --- Tài khoản quản trị (mật khẩu băm BCrypt một chiều) ---
@@ -219,6 +221,40 @@ namespace CMS.Backend.Data
                 Notes = "Kiểm tra thêm phanh trước.",
                 Status = 0,
                 CreatedDate = DateTime.Now
+            });
+            context.SaveChanges();
+        }
+
+        // --- Khung giờ nhận đặt lịch (7 ngày tới, 8h–17h mỗi giờ một khung, sức chứa 3) ---
+        private static void SeedAppointmentSlots(ApplicationDbContext context)
+        {
+            if (context.AppointmentSlots.Any()) return;
+
+            var slots = new List<AppointmentSlot>();
+            for (int d = 1; d <= 7; d++)
+            {
+                var day = DateTime.Today.AddDays(d);
+                for (int h = 8; h <= 17; h++)
+                    slots.Add(new AppointmentSlot { StartTime = day.AddHours(h), Capacity = 3, IsActive = true });
+            }
+            context.AppointmentSlots.AddRange(slots);
+            context.SaveChanges();
+        }
+
+        // --- Xe đã lưu mẫu cho khách demo ("Xe của tôi") ---
+        private static void SeedCustomerVehicles(ApplicationDbContext context)
+        {
+            if (context.CustomerVehicles.Any()) return;
+
+            var customer = context.Customers.FirstOrDefault();
+            if (customer == null) return;
+
+            context.CustomerVehicles.Add(new CustomerVehicle
+            {
+                CustomerId = customer.Id,
+                VehicleType = "Xe máy",
+                Name = "Honda Wave Alpha 2019",
+                LicensePlate = "59X1-123.45"
             });
             context.SaveChanges();
         }

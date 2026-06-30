@@ -1,0 +1,41 @@
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Tạo loạt khung giờ";
+}
+<div class="ac-card" style="max-width:640px">
+    <div class="ac-card-body">
+        <h2 class="ac-card-title tw-mb-1">Tạo loạt khung giờ trong một ngày</h2>
+        <p class="ac-help tw-mb-4">Sinh nhanh nhiều khung giờ đều nhau cho một ngày (bỏ qua các mốc đã có hoặc đã qua).</p>
+        <form asp-action="Generate" method="post" class="ac-form">
+            @Html.AntiForgeryToken()
+            <div class="ac-field">
+                <label class="ac-label">Ngày</label>
+                <input type="date" name="date" value="@ViewBag.Date" class="ac-input" required />
+            </div>
+            <div class="ac-row">
+                <div class="ac-col ac-field">
+                    <label class="ac-label">Giờ bắt đầu</label>
+                    <input type="number" name="fromHour" value="8" min="0" max="23" class="ac-input" required />
+                </div>
+                <div class="ac-col ac-field">
+                    <label class="ac-label">Giờ kết thúc</label>
+                    <input type="number" name="toHour" value="18" min="1" max="24" class="ac-input" required />
+                </div>
+            </div>
+            <div class="ac-row">
+                <div class="ac-col ac-field">
+                    <label class="ac-label">Mỗi khung cách nhau (phút)</label>
+                    <input type="number" name="intervalMinutes" value="60" min="15" step="15" class="ac-input" required />
+                </div>
+                <div class="ac-col ac-field">
+                    <label class="ac-label">Sức chứa mỗi khung</label>
+                    <input type="number" name="capacity" value="3" min="1" max="100" class="ac-input" required />
+                </div>
+            </div>
+            <div class="ac-actions">
+                <button type="submit" class="ac-btn ac-btn-primary"><i class="fas fa-layer-group"></i> Tạo loạt</button>
+                <a asp-action="Index" class="ac-btn ac-btn-secondary">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>

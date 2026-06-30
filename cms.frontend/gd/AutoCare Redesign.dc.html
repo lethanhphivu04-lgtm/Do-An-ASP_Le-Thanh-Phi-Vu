@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Saira+Condensed:wght@600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="image-slot.js"></script>
+<style>
+  body { margin:0; font-family:'Be Vietnam Pro', system-ui, sans-serif; }
+  image-slot { display:block; }
+  *::-webkit-scrollbar { height:8px; width:8px; }
+  *::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:8px; }
+</style>
+</helmet>
+
+<!-- ============================================================ -->
+<!-- FRAME 1 — PIT LANE (light · energetic · condensed) -->
+<!-- ============================================================ -->
+<div style="position:absolute; left:0px; top:64px; width:1280px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:10px;margin-bottom:14px;font-family:'Be Vietnam Pro';font-size:13px;font-weight:600;color:#475569;">
+    <span style="width:11px;height:11px;border-radius:3px;background:#FF6B00;"></span>
+    PHƯƠNG ÁN 1 · “PIT LANE” — năng động, tương phản cao, typography đua
+  </div>
+  <div style="background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(14,26,43,.1),0 20px 50px -30px rgba(14,26,43,.35);overflow:hidden;">
+
+    <!-- header -->
+    <header style="background:#fff;border-bottom:1px solid #E8ECF2;padding:15px 30px;display:flex;align-items:center;gap:22px;">
+      <a style="display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0;cursor:pointer;">
+        <span style="width:38px;height:38px;border-radius:10px;background:#13294B;display:grid;place-items:center;color:#FF6B00;font-size:18px;"><i class="fas fa-car-side"></i></span>
+        <span style="font-family:'Saira Condensed';font-weight:800;font-size:25px;color:#13294B;letter-spacing:.01em;text-transform:uppercase;">Auto<span style="color:#FF6B00;">Care</span></span>
+      </a>
+      <div style="flex:1;display:flex;align-items:center;background:#F2F4F8;border:1px solid #E2E8F0;border-radius:11px;padding:0 5px 0 15px;max-width:380px;">
+        <i class="fas fa-magnifying-glass" style="color:#8A96A8;font-size:13px;"></i>
+        <input placeholder="Tìm phụ tùng, dầu nhớt, lốp xe..." style="flex:1;border:none;background:transparent;padding:10px 11px;font-size:13.5px;font-family:inherit;outline:none;color:#1E2A38;">
+        <button style="background:#FF6B00;border:none;color:#fff;width:34px;height:34px;border-radius:8px;cursor:pointer;"><i class="fas fa-arrow-right"></i></button>
+      </div>
+      <nav style="display:flex;align-items:center;gap:20px;">
+        <a style="font-size:13.5px;font-weight:700;color:#FF6B00;text-decoration:none;cursor:pointer;">Trang chủ</a>
+        <a style="font-size:13.5px;font-weight:500;color:#1E2A38;text-decoration:none;cursor:pointer;">Cửa hàng</a>
+        <a style="font-size:13.5px;font-weight:500;color:#1E2A38;text-decoration:none;cursor:pointer;">Tra cứu xe</a>
+        <a style="font-size:13.5px;font-weight:500;color:#1E2A38;text-decoration:none;cursor:pointer;">Đặt lịch</a>
+        <a style="font-size:13.5px;font-weight:500;color:#1E2A38;text-decoration:none;cursor:pointer;">Tin tức</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <a style="position:relative;color:#13294B;font-size:18px;cursor:pointer;"><i class="fas fa-cart-shopping"></i><span style="position:absolute;top:-8px;right:-10px;background:#FF6B00;color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;">2</span></a>
+        <a style="background:#13294B;color:#fff;font-size:13px;font-weight:600;padding:9px 17px;border-radius:9px;text-decoration:none;cursor:pointer;">Đăng nhập</a>
+      </div>
+    </header>
+
+    <!-- hero -->
+    <section style="position:relative;background:#0E1A2B;overflow:hidden;padding:60px 40px 70px;">
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(118deg, transparent 0 40px, rgba(255,255,255,.02) 40px 41px);pointer-events:none;"></div>
+      <div style="position:absolute;top:-80px;right:-30px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle, rgba(255,107,0,.24), transparent 68%);pointer-events:none;"></div>
+      <div style="position:absolute;left:0;bottom:0;width:100%;height:7px;background:linear-gradient(90deg,#FF6B00 0,#FF6B00 55%,#1C3A66 55%,#1C3A66 60%,#13294B 60%);"></div>
+      <div style="position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center;max-width:1160px;margin:0 auto;">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,0,.14);border:1px solid rgba(255,107,0,.32);color:#FF8A33;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 13px;border-radius:999px;margin-bottom:22px;"><i class="fas fa-bolt"></i>Chính hãng · Giao nhanh toàn quốc</div>
+          <h1 style="font-family:'Saira Condensed';font-weight:800;font-size:62px;line-height:.96;color:#fff;text-transform:uppercase;letter-spacing:0;margin:0 0 18px;">Tăng tốc cho<br>chiếc xe <span style="color:#FF6B00;">của bạn</span></h1>
+          <p style="color:rgba(255,255,255,.68);font-size:15.5px;line-height:1.6;max-width:430px;margin:0 0 28px;">Dầu nhớt, lốp, ắc quy & phụ tùng động cơ chính hãng Castrol, Motul, Michelin, NGK — bảo hành 12 tháng.</p>
+          <div style="display:flex;gap:13px;align-items:center;">
+            <a style="background:#FF6B00;color:#fff;font-weight:700;font-size:14.5px;padding:15px 26px;border-radius:11px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;box-shadow:0 12px 26px -8px rgba(255,107,0,.65);cursor:pointer;">Mua sắm ngay <i class="fas fa-arrow-right"></i></a>
+            <a style="color:#fff;font-weight:600;font-size:14.5px;padding:15px 22px;border:1.5px solid rgba(255,255,255,.25);border-radius:11px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;cursor:pointer;"><i class="fas fa-magnifying-glass"></i>Tra cứu xe</a>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <div style="position:absolute;inset:-7% -5%;background:linear-gradient(135deg,rgba(255,107,0,.28),transparent 65%);border-radius:26px;transform:rotate(-3deg);"></div>
+          <image-slot id="v1-hero" style="position:relative;width:100%;height:330px;transform:rotate(-2deg);box-shadow:0 34px 64px -22px rgba(0,0,0,.65);" shape="rounded" radius="20" placeholder="Ảnh sản phẩm nổi bật"></image-slot>
+        </div>
+      </div>
+    </section>
+
+    <!-- trust bar -->
+    <div style="padding:0 40px;margin-top:-38px;position:relative;z-index:3;">
+      <div style="background:#fff;border:1px solid #E8ECF2;border-radius:16px;box-shadow:0 14px 34px -14px rgba(14,26,43,.2);display:grid;grid-template-columns:repeat(4,1fr);">
+        <div style="display:flex;align-items:center;gap:13px;padding:20px 22px;border-right:1px solid #EEF1F6;"><span style="width:46px;height:46px;border-radius:12px;background:#FFF0E6;color:#FF6B00;display:grid;place-items:center;font-size:18px;"><i class="fas fa-box-open"></i></span><div><div style="font-family:'Saira Condensed';font-weight:800;font-size:22px;color:#0E1A2B;line-height:1;">5.000+</div><div style="font-size:12.5px;color:#64748B;margin-top:3px;">Sản phẩm chính hãng</div></div></div>
+        <div style="display:flex;align-items:center;gap:13px;padding:20px 22px;border-right:1px solid #EEF1F6;"><span style="width:46px;height:46px;border-radius:12px;background:#FFF0E6;color:#FF6B00;display:grid;place-items:center;font-size:18px;"><i class="fas fa-users"></i></span><div><div style="font-family:'Saira Condensed';font-weight:800;font-size:22px;color:#0E1A2B;line-height:1;">12.000+</div><div style="font-size:12.5px;color:#64748B;margin-top:3px;">Khách hàng tin dùng</div></div></div>
+        <div style="display:flex;align-items:center;gap:13px;padding:20px 22px;border-right:1px solid #EEF1F6;"><span style="width:46px;height:46px;border-radius:12px;background:#FFF0E6;color:#FF6B00;display:grid;place-items:center;font-size:18px;"><i class="fas fa-truck-fast"></i></span><div><div style="font-family:'Saira Condensed';font-weight:800;font-size:22px;color:#0E1A2B;line-height:1;">Toàn quốc</div><div style="font-size:12.5px;color:#64748B;margin-top:3px;">Giao hàng nhanh</div></div></div>
+        <div style="display:flex;align-items:center;gap:13px;padding:20px 22px;"><span style="width:46px;height:46px;border-radius:12px;background:#FFF0E6;color:#FF6B00;display:grid;place-items:center;font-size:18px;"><i class="fas fa-shield-halved"></i></span><div><div style="font-family:'Saira Condensed';font-weight:800;font-size:22px;color:#0E1A2B;line-height:1;">12 tháng</div><div style="font-size:12.5px;color:#64748B;margin-top:3px;">Bảo hành chính hãng</div></div></div>
+      </div>
+    </div>
+
+    <!-- categories -->
+    <section style="padding:46px 40px 6px;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;">
+        <h2 style="font-family:'Saira Condensed';font-weight:800;font-size:30px;text-transform:uppercase;color:#0E1A2B;margin:0;">Ngành hàng</h2>
+        <a style="font-size:13px;font-weight:600;color:#FF6B00;text-decoration:none;cursor:pointer;">Xem tất cả <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+        <a style="display:flex;align-items:center;gap:15px;background:#fff;border:1.5px solid #E8ECF2;border-radius:14px;padding:18px;text-decoration:none;cursor:pointer;"><span style="width:54px;height:54px;border-radius:14px;background:#FFF0E6;color:#FF6B00;display:grid;place-items:center;font-size:21px;"><i class="fas fa-oil-can"></i></span><div style="flex:1;"><div style="font-family:'Saira Condensed';font-weight:700;font-size:17px;text-transform:uppercase;color:#0E1A2B;">Dầu nhớt</div><div style="font-size:12.5px;color:#8A96A8;">12 sản phẩm</div></div><i class="fas fa-chevron-right" style="color:#CBD5E1;font-size:12px;"></i></a>
+        <a style="display:flex;align-items:center;gap:15px;background:#fff;border:1.5px solid #E8ECF2;border-radius:14px;padding:18px;text-decoration:none;cursor:pointer;"><span style="width:54px;height:54px;border-radius:14px;background:#FFF0E6;color:#FF6B00;display:grid;place-items:center;font-size:21px;"><i class="fas fa-record-vinyl"></i></span><div style="flex:1;"><div style="font-family:'Saira Condensed';font-weight:700;font-size:17px;text-transform:uppercase;color:#0E1A2B;">Lốp xe</div><div style="font-size:12.5px;color:#8A96A8;">9 sản phẩm</div></div><i class="fas fa-chevron-right" style="color:#CBD5E1;font-size:12px;"></i></a>
+        <a style="display:flex;align-items:center;gap:15px;background:#fff;border:1.5px solid #E8ECF2;border-radius:14px;padding:18px;text-decoration:none;cursor:pointer;"><span style="width:54px;height:54px;border-radius:14px;background:#FFF0E6;color:#FF6B00;display:grid;place-items:center;font-size:21px;"><i class="fas fa-car-battery"></i></span><div style="flex:1;"><div style="font-family:'Saira Condensed';font-weight:700;font-size:17px;text-transform:uppercase;color:#0E1A2B;">Ắc quy</div><div style="font-size:12.5px;color:#8A96A8;">7 sản phẩm</div></div><i class="fas fa-chevron-right" style="color:#CBD5E1;font-size:12px;"></i></a>
+        <a style="display:flex;align-items:center;gap:15px;background:#fff;border:1.5px solid #E8ECF2;border-radius:14px;padding:18px;text-decoration:none;cursor:pointer;"><span style="width:54px;height:54px;border-radius:14px;background:#FFF0E6;color:#FF6B00;display:grid;place-items:center;font-size:21px;"><i class="fas fa-gears"></i></span><div style="flex:1;"><div style="font-family:'Saira Condensed';font-weight:700;font-size:17px;text-transform:uppercase;color:#0E1A2B;">Phụ tùng</div><div style="font-size:12.5px;color:#8A96A8;">24 sản phẩm</div></div><i class="fas fa-chevron-right" style="color:#CBD5E1;font-size:12px;"></i></a>
+      </div>
+    </section>
+
+    <!-- products -->
+    <section style="padding:40px 40px 10px;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;">
+        <h2 style="font-family:'Saira Condensed';font-weight:800;font-size:30px;text-transform:uppercase;color:#0E1A2B;margin:0;"><i class="fas fa-fire" style="color:#FF6B00;font-size:24px;margin-right:8px;"></i>Bán chạy nhất</h2>
+        <a style="font-size:13px;font-weight:600;color:#FF6B00;text-decoration:none;cursor:pointer;">Xem tất cả <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+        <div style="background:#fff;border:1px solid #E8ECF2;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(14,26,43,.06);"><div style="position:relative;aspect-ratio:4/3;background:#F2F4F8;"><span style="position:absolute;top:10px;left:10px;z-index:2;background:#FF6B00;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;"><i class="fas fa-fire"></i>BÁN CHẠY</span><image-slot id="v1-p1" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot></div><div style="padding:15px;display:flex;flex-direction:column;gap:6px;flex:1;"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF6B00;">Phụ tùng động cơ</div><div style="font-size:14.5px;font-weight:600;color:#0E1A2B;line-height:1.35;">Bugi NGK Iridium</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid #EEF1F6;"><span style="font-family:'Saira Condensed';font-weight:800;font-size:21px;color:#13294B;">165.000₫</span><button style="width:40px;height:40px;border-radius:11px;border:none;background:#FF6B00;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px -2px rgba(255,107,0,.5);"><i class="fas fa-cart-plus"></i></button></div></div></div>
+        <div style="background:#fff;border:1px solid #E8ECF2;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(14,26,43,.06);"><div style="position:relative;aspect-ratio:4/3;background:#F2F4F8;"><span style="position:absolute;top:10px;left:10px;z-index:2;background:#FF6B00;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;"><i class="fas fa-fire"></i>BÁN CHẠY</span><image-slot id="v1-p2" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot></div><div style="padding:15px;display:flex;flex-direction:column;gap:6px;flex:1;"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF6B00;">Lốp xe</div><div style="font-size:14.5px;font-weight:600;color:#0E1A2B;line-height:1.35;">Lốp Michelin City Grip 2 (90/80-14)</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid #EEF1F6;"><span style="font-family:'Saira Condensed';font-weight:800;font-size:21px;color:#13294B;">620.000₫</span><button style="width:40px;height:40px;border-radius:11px;border:none;background:#FF6B00;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px -2px rgba(255,107,0,.5);"><i class="fas fa-cart-plus"></i></button></div></div></div>
+        <div style="background:#fff;border:1px solid #E8ECF2;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(14,26,43,.06);"><div style="position:relative;aspect-ratio:4/3;background:#F2F4F8;"><span style="position:absolute;top:10px;left:10px;z-index:2;background:#13294B;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:6px;">MỚI</span><image-slot id="v1-p3" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot></div><div style="padding:15px;display:flex;flex-direction:column;gap:6px;flex:1;"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF6B00;">Dầu nhớt</div><div style="font-size:14.5px;font-weight:600;color:#0E1A2B;line-height:1.35;">Dầu nhớt Motul 5100 4T 10W-40 (1L)</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid #EEF1F6;"><span style="font-family:'Saira Condensed';font-weight:800;font-size:21px;color:#13294B;">175.000₫</span><button style="width:40px;height:40px;border-radius:11px;border:none;background:#FF6B00;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px -2px rgba(255,107,0,.5);"><i class="fas fa-cart-plus"></i></button></div></div></div>
+        <div style="background:#fff;border:1px solid #E8ECF2;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(14,26,43,.06);"><div style="position:relative;aspect-ratio:4/3;background:#F2F4F8;"><image-slot id="v1-p4" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot></div><div style="padding:15px;display:flex;flex-direction:column;gap:6px;flex:1;"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF6B00;">Ắc quy</div><div style="font-size:14.5px;font-weight:600;color:#0E1A2B;line-height:1.35;">Ắc quy GS GTZ5S (12V-3.5Ah)</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid #EEF1F6;"><span style="font-family:'Saira Condensed';font-weight:800;font-size:21px;color:#13294B;">320.000₫</span><button style="width:40px;height:40px;border-radius:11px;border:none;background:#FF6B00;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px -2px rgba(255,107,0,.5);"><i class="fas fa-cart-plus"></i></button></div></div></div>
+      </div>
+    </section>
+
+    <!-- service banner -->
+    <section style="padding:36px 40px 44px;">
+      <div style="position:relative;overflow:hidden;background:linear-gradient(125deg,#13294B 0%,#0E1A2B 100%);border-radius:20px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+        <div style="position:absolute;right:-40px;top:-40px;width:240px;height:240px;border-radius:50%;background:rgba(255,107,0,.16);"></div>
+        <div style="position:relative;">
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,107,0,.2);color:#FF8A33;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:12px;"><i class="fas fa-wrench"></i>Dịch vụ garage</div>
+          <h3 style="font-family:'Saira Condensed';font-weight:800;font-size:30px;text-transform:uppercase;color:#fff;margin:0 0 6px;">Đặt lịch bảo dưỡng tại AutoCare</h3>
+          <p style="color:rgba(255,255,255,.7);font-size:14.5px;margin:0;">Thay nhớt, thay lốp, kiểm tra tổng quát — đặt lịch 30 giây, không cần chờ.</p>
+        </div>
+        <a style="position:relative;background:#FF6B00;color:#fff;font-weight:700;font-size:15px;padding:15px 28px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;box-shadow:0 12px 26px -8px rgba(255,107,0,.6);cursor:pointer;"><i class="fas fa-calendar-check"></i>Đặt lịch ngay</a>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer style="background:#0A1422;padding:40px 40px 30px;">
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.08);">
+        <div><div style="font-family:'Saira Condensed';font-weight:800;font-size:22px;color:#fff;text-transform:uppercase;margin-bottom:10px;"><i class="fas fa-car-side" style="color:#FF6B00;margin-right:7px;"></i>AutoCare</div><p style="color:rgba(255,255,255,.55);font-size:13px;line-height:1.6;margin:0;max-width:300px;">Hệ thống phân phối phụ tùng & chăm sóc xe — dầu nhớt, lốp xe, phụ tùng chính hãng.</p></div>
+        <div><div style="color:#fff;font-weight:700;font-size:14px;margin-bottom:12px;">Liên hệ</div><div style="color:rgba(255,255,255,.55);font-size:13px;line-height:2;"><div><i class="fas fa-location-dot" style="color:#FF6B00;width:18px;"></i>123 Lê Lợi, Quận 1, TP.HCM</div><div><i class="fas fa-phone" style="color:#FF6B00;width:18px;"></i>1900 1234</div><div><i class="fas fa-envelope" style="color:#FF6B00;width:18px;"></i>hotro@autocare.vn</div></div></div>
+        <div><div style="color:#fff;font-weight:700;font-size:14px;margin-bottom:12px;">Hỗ trợ</div><div style="color:rgba(255,255,255,.55);font-size:13px;line-height:2;"><div>Cẩm nang bảo dưỡng xe</div><div>Chính sách đổi trả</div><div>Đặt lịch bảo dưỡng</div></div></div>
+      </div>
+      <div style="text-align:center;color:rgba(255,255,255,.4);font-size:12px;padding-top:18px;">© 2026 AutoCare — Phụ tùng & chăm sóc xe chính hãng.</div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FRAME 2 — GARAGE SPEC (light · technical · blueprint + mono) -->
+<!-- ============================================================ -->
+<div style="position:absolute; left:1380px; top:64px; width:1280px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:10px;margin-bottom:14px;font-family:'Be Vietnam Pro';font-size:13px;font-weight:600;color:#475569;">
+    <span style="width:11px;height:11px;border-radius:3px;background:#334155;"></span>
+    PHƯƠNG ÁN 2 · “GARAGE SPEC” — kỹ thuật, chính xác, tra cứu xe nổi bật
+  </div>
+  <div style="background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(14,26,43,.1),0 20px 50px -30px rgba(14,26,43,.35);overflow:hidden;">
+
+    <!-- utility bar -->
+    <div style="background:#13294B;color:rgba(255,255,255,.7);font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.02em;padding:7px 30px;display:flex;justify-content:space-between;align-items:center;">
+      <span><i class="fas fa-phone" style="color:#FF6B00;margin-right:6px;"></i>HOTLINE 1900&nbsp;1234</span>
+      <span style="display:flex;gap:22px;"><span><i class="fas fa-truck-fast" style="color:#FF6B00;margin-right:6px;"></i>GIAO TOÀN QUỐC</span><span><i class="fas fa-rotate-left" style="color:#FF6B00;margin-right:6px;"></i>ĐỔI TRẢ 7 NGÀY</span><span><i class="fas fa-shield-halved" style="color:#FF6B00;margin-right:6px;"></i>BẢO HÀNH 12 THÁNG</span></span>
+    </div>
+
+    <!-- header -->
+    <header style="background:#fff;border-bottom:1px solid #E8ECF2;padding:16px 30px;display:flex;align-items:center;gap:22px;">
+      <a style="display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0;cursor:pointer;">
+        <span style="width:38px;height:38px;border-radius:9px;background:#13294B;display:grid;place-items:center;color:#FF6B00;font-size:18px;"><i class="fas fa-gear"></i></span>
+        <span style="font-family:'Archivo';font-weight:900;font-size:21px;color:#13294B;letter-spacing:-.02em;">AutoCare</span>
+      </a>
+      <div style="flex:1;display:flex;align-items:center;background:#fff;border:1.5px solid #CBD5E1;border-radius:9px;padding:0 4px 0 14px;max-width:400px;">
+        <i class="fas fa-magnifying-glass" style="color:#8A96A8;font-size:13px;"></i>
+        <input placeholder="Tìm theo tên, mã SKU, dòng xe..." style="flex:1;border:none;background:transparent;padding:10px 11px;font-size:13.5px;font-family:inherit;outline:none;color:#1E2A38;">
+        <button style="background:#13294B;border:none;color:#fff;width:34px;height:34px;border-radius:7px;cursor:pointer;"><i class="fas fa-magnifying-glass"></i></button>
+      </div>
+      <nav style="display:flex;align-items:center;gap:20px;">
+        <a style="font-size:13.5px;font-weight:700;color:#13294B;text-decoration:none;cursor:pointer;border-bottom:2px solid #FF6B00;padding-bottom:3px;">Trang chủ</a>
+        <a style="font-size:13.5px;font-weight:500;color:#475569;text-decoration:none;cursor:pointer;">Cửa hàng</a>
+        <a style="font-size:13.5px;font-weight:500;color:#475569;text-decoration:none;cursor:pointer;">Tra cứu xe</a>
+        <a style="font-size:13.5px;font-weight:500;color:#475569;text-decoration:none;cursor:pointer;">Đặt lịch</a>
+        <a style="font-size:13.5px;font-weight:500;color:#475569;text-decoration:none;cursor:pointer;">Tin tức</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <a style="position:relative;color:#13294B;font-size:18px;cursor:pointer;"><i class="fas fa-cart-shopping"></i><span style="position:absolute;top:-8px;right:-10px;background:#FF6B00;color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;">2</span></a>
+        <a style="border:1.5px solid #13294B;color:#13294B;font-size:13px;font-weight:600;padding:8px 16px;border-radius:8px;text-decoration:none;cursor:pointer;">Đăng nhập</a>
+      </div>
+    </header>
+
+    <!-- hero with fitment finder -->
+    <section style="position:relative;background:#F4F6FA;background-image:linear-gradient(#E2E8F0 1px,transparent 1px),linear-gradient(90deg,#E2E8F0 1px,transparent 1px);background-size:34px 34px;border-bottom:1px solid #E2E8F0;padding:46px 40px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:1160px;margin:0 auto;">
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.1em;color:#FF6B00;margin-bottom:14px;">// CHÍNH HÃNG · LẮP VỪA · CHÍNH XÁC</div>
+          <h1 style="font-family:'Archivo';font-weight:900;font-size:46px;line-height:1.02;color:#0E1A2B;letter-spacing:-.025em;margin:0 0 14px;">Đúng phụ tùng.<br>Đúng chiếc xe.</h1>
+          <p style="color:#475569;font-size:15px;line-height:1.6;max-width:430px;margin:0 0 24px;">Chọn dòng xe của bạn — chúng tôi lọc ra chính xác dầu nhớt, lốp, bugi & phụ tùng tương thích.</p>
+          <div style="background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:18px;box-shadow:0 14px 34px -16px rgba(14,26,43,.22);">
+            <div style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;color:#8A96A8;text-transform:uppercase;margin-bottom:12px;">Tra cứu theo dòng xe</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;border:1.5px solid #E2E8F0;border-radius:9px;padding:11px 13px;font-size:13.5px;color:#1E2A38;font-weight:500;">Hãng xe <i class="fas fa-chevron-down" style="color:#8A96A8;font-size:11px;"></i></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;border:1.5px solid #E2E8F0;border-radius:9px;padding:11px 13px;font-size:13.5px;color:#8A96A8;font-weight:500;">Dòng xe <i class="fas fa-chevron-down" style="color:#8A96A8;font-size:11px;"></i></div>
+            </div>
+            <button style="width:100%;background:#FF6B00;color:#fff;border:none;font-weight:700;font-size:14px;padding:13px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 18px -6px rgba(255,107,0,.5);"><i class="fas fa-screwdriver-wrench"></i>Tìm phụ tùng phù hợp</button>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <div style="position:relative;background:#fff;border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -24px rgba(14,26,43,.3);">
+            <image-slot id="v2-hero" style="width:100%;height:300px;" shape="rect" placeholder="Ảnh sản phẩm nổi bật"></image-slot>
+            <div style="position:absolute;top:14px;left:14px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;background:rgba(14,26,43,.85);color:#fff;padding:5px 10px;border-radius:6px;">SKU · MOT-5100-1L</div>
+            <div style="position:absolute;bottom:14px;right:14px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;background:#FF6B00;color:#fff;padding:5px 10px;border-radius:6px;">10W-40 · 1L</div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:12px;">
+            <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;"><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:#8A96A8;letter-spacing:.05em;">TỒN KHO</div><div style="font-family:'Archivo';font-weight:800;font-size:16px;color:#0E1A2B;">120 sp</div></div>
+            <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;"><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:#8A96A8;letter-spacing:.05em;">ĐÁNH GIÁ</div><div style="font-family:'Archivo';font-weight:800;font-size:16px;color:#0E1A2B;">4.8 ★</div></div>
+            <div style="flex:1;background:#fff;border:1px solid #E2E8F0;border-radius:10px;padding:11px 13px;"><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:#8A96A8;letter-spacing:.05em;">GIÁ</div><div style="font-family:'Archivo';font-weight:800;font-size:16px;color:#FF6B00;">175k</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- categories data grid -->
+    <section style="padding:42px 40px 6px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <h2 style="font-family:'Archivo';font-weight:800;font-size:24px;color:#0E1A2B;letter-spacing:-.02em;margin:0;">Ngành hàng</h2>
+        <div style="flex:1;height:1px;background:#E2E8F0;"></div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:#8A96A8;">04 DANH MỤC</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+        <a style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px;text-decoration:none;cursor:pointer;border-top:3px solid #FF6B00;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><span style="width:44px;height:44px;border-radius:11px;background:#F2F4F8;color:#13294B;display:grid;place-items:center;font-size:19px;"><i class="fas fa-oil-can"></i></span><span style="font-family:'Space Mono',monospace;font-size:11px;color:#8A96A8;">12 SP</span></div><div style="font-family:'Archivo';font-weight:700;font-size:16px;color:#0E1A2B;">Dầu nhớt</div><div style="font-size:12px;color:#8A96A8;margin-top:2px;">Castrol · Motul</div></a>
+        <a style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px;text-decoration:none;cursor:pointer;border-top:3px solid #13294B;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><span style="width:44px;height:44px;border-radius:11px;background:#F2F4F8;color:#13294B;display:grid;place-items:center;font-size:19px;"><i class="fas fa-record-vinyl"></i></span><span style="font-family:'Space Mono',monospace;font-size:11px;color:#8A96A8;">09 SP</span></div><div style="font-family:'Archivo';font-weight:700;font-size:16px;color:#0E1A2B;">Lốp xe</div><div style="font-size:12px;color:#8A96A8;margin-top:2px;">Michelin · IRC</div></a>
+        <a style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px;text-decoration:none;cursor:pointer;border-top:3px solid #13294B;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><span style="width:44px;height:44px;border-radius:11px;background:#F2F4F8;color:#13294B;display:grid;place-items:center;font-size:19px;"><i class="fas fa-car-battery"></i></span><span style="font-family:'Space Mono',monospace;font-size:11px;color:#8A96A8;">07 SP</span></div><div style="font-family:'Archivo';font-weight:700;font-size:16px;color:#0E1A2B;">Ắc quy</div><div style="font-size:12px;color:#8A96A8;margin-top:2px;">GS · Yuasa</div></a>
+        <a style="display:block;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px;text-decoration:none;cursor:pointer;border-top:3px solid #13294B;"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><span style="width:44px;height:44px;border-radius:11px;background:#F2F4F8;color:#13294B;display:grid;place-items:center;font-size:19px;"><i class="fas fa-gears"></i></span><span style="font-family:'Space Mono',monospace;font-size:11px;color:#8A96A8;">24 SP</span></div><div style="font-family:'Archivo';font-weight:700;font-size:16px;color:#0E1A2B;">Phụ tùng động cơ</div><div style="font-size:12px;color:#8A96A8;margin-top:2px;">NGK · Denso</div></a>
+      </div>
+    </section>
+
+    <!-- products -->
+    <section style="padding:36px 40px 10px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <h2 style="font-family:'Archivo';font-weight:800;font-size:24px;color:#0E1A2B;letter-spacing:-.02em;margin:0;">Bán chạy nhất</h2>
+        <div style="flex:1;height:1px;background:#E2E8F0;"></div>
+        <a style="font-family:'Space Mono',monospace;font-size:11px;color:#FF6B00;text-decoration:none;cursor:pointer;font-weight:700;">XEM TẤT CẢ →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;"><div style="position:relative;aspect-ratio:1/1;background:#F4F6FA;border-bottom:1px solid #E2E8F0;"><image-slot id="v2-p1" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot><span style="position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;background:rgba(14,26,43,.85);color:#fff;padding:3px 7px;border-radius:5px;">NGK-IRID</span></div><div style="padding:14px;display:flex;flex-direction:column;gap:5px;flex:1;"><div style="font-family:'Space Mono',monospace;font-size:10px;color:#FF6B00;letter-spacing:.05em;font-weight:700;">PHỤ TÙNG ĐỘNG CƠ</div><div style="font-size:14px;font-weight:600;color:#0E1A2B;line-height:1.35;">Bugi NGK Iridium</div><div style="font-size:12px;color:#8A96A8;">Tương thích: 14 dòng xe</div><div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:11px;"><span style="font-family:'Archivo';font-weight:800;font-size:19px;color:#0E1A2B;">165.000₫</span><button style="width:38px;height:38px;border-radius:9px;border:1.5px solid #13294B;background:#fff;color:#13294B;cursor:pointer;"><i class="fas fa-cart-plus"></i></button></div></div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;"><div style="position:relative;aspect-ratio:1/1;background:#F4F6FA;border-bottom:1px solid #E2E8F0;"><image-slot id="v2-p2" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot><span style="position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;background:rgba(14,26,43,.85);color:#fff;padding:3px 7px;border-radius:5px;">MICH-CG2</span></div><div style="padding:14px;display:flex;flex-direction:column;gap:5px;flex:1;"><div style="font-family:'Space Mono',monospace;font-size:10px;color:#FF6B00;letter-spacing:.05em;font-weight:700;">LỐP XE</div><div style="font-size:14px;font-weight:600;color:#0E1A2B;line-height:1.35;">Lốp Michelin City Grip 2</div><div style="font-size:12px;color:#8A96A8;">Quy cách: 90/80-14</div><div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:11px;"><span style="font-family:'Archivo';font-weight:800;font-size:19px;color:#0E1A2B;">620.000₫</span><button style="width:38px;height:38px;border-radius:9px;border:1.5px solid #13294B;background:#fff;color:#13294B;cursor:pointer;"><i class="fas fa-cart-plus"></i></button></div></div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;"><div style="position:relative;aspect-ratio:1/1;background:#F4F6FA;border-bottom:1px solid #E2E8F0;"><image-slot id="v2-p3" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot><span style="position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;background:rgba(14,26,43,.85);color:#fff;padding:3px 7px;border-radius:5px;">MOT-5100</span></div><div style="padding:14px;display:flex;flex-direction:column;gap:5px;flex:1;"><div style="font-family:'Space Mono',monospace;font-size:10px;color:#FF6B00;letter-spacing:.05em;font-weight:700;">DẦU NHỚT</div><div style="font-size:14px;font-weight:600;color:#0E1A2B;line-height:1.35;">Dầu nhớt Motul 5100 4T</div><div style="font-size:12px;color:#8A96A8;">Cấp nhớt: 10W-40 · 1L</div><div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:11px;"><span style="font-family:'Archivo';font-weight:800;font-size:19px;color:#0E1A2B;">175.000₫</span><button style="width:38px;height:38px;border-radius:9px;border:1.5px solid #13294B;background:#fff;color:#13294B;cursor:pointer;"><i class="fas fa-cart-plus"></i></button></div></div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;"><div style="position:relative;aspect-ratio:1/1;background:#F4F6FA;border-bottom:1px solid #E2E8F0;"><image-slot id="v2-p4" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot><span style="position:absolute;top:10px;left:10px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;background:rgba(14,26,43,.85);color:#fff;padding:3px 7px;border-radius:5px;">GS-GTZ5S</span></div><div style="padding:14px;display:flex;flex-direction:column;gap:5px;flex:1;"><div style="font-family:'Space Mono',monospace;font-size:10px;color:#FF6B00;letter-spacing:.05em;font-weight:700;">ẮC QUY</div><div style="font-size:14px;font-weight:600;color:#0E1A2B;line-height:1.35;">Ắc quy GS GTZ5S</div><div style="font-size:12px;color:#8A96A8;">Thông số: 12V · 3.5Ah</div><div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:auto;padding-top:11px;"><span style="font-family:'Archivo';font-weight:800;font-size:19px;color:#0E1A2B;">320.000₫</span><button style="width:38px;height:38px;border-radius:9px;border:1.5px solid #13294B;background:#fff;color:#13294B;cursor:pointer;"><i class="fas fa-cart-plus"></i></button></div></div></div>
+      </div>
+    </section>
+
+    <!-- service banner -->
+    <section style="padding:34px 40px 44px;">
+      <div style="position:relative;overflow:hidden;background:#13294B;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:30px 30px;border-radius:16px;padding:32px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid rgba(255,107,0,.25);">
+        <div>
+          <div style="font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;color:#FF8A33;margin-bottom:10px;">// DỊCH VỤ GARAGE</div>
+          <h3 style="font-family:'Archivo';font-weight:800;font-size:26px;color:#fff;margin:0 0 6px;letter-spacing:-.02em;">Đặt lịch bảo dưỡng — không phải chờ</h3>
+          <p style="color:rgba(255,255,255,.65);font-size:14px;margin:0;">Thay nhớt, thay lốp, kiểm tra tổng quát. Báo giá minh bạch trước khi làm.</p>
+        </div>
+        <a style="background:#FF6B00;color:#fff;font-weight:700;font-size:14.5px;padding:14px 26px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;white-space:nowrap;cursor:pointer;"><i class="fas fa-calendar-check"></i>Đặt lịch ngay</a>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer style="background:#0A1422;padding:40px 40px 30px;">
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.08);">
+        <div><div style="font-family:'Archivo';font-weight:900;font-size:20px;color:#fff;margin-bottom:10px;"><i class="fas fa-gear" style="color:#FF6B00;margin-right:7px;"></i>AutoCare</div><p style="color:rgba(255,255,255,.55);font-size:13px;line-height:1.6;margin:0;max-width:300px;">Hệ thống phân phối phụ tùng & chăm sóc xe — dầu nhớt, lốp xe, phụ tùng chính hãng.</p></div>
+        <div><div style="color:#fff;font-weight:700;font-size:14px;margin-bottom:12px;">Liên hệ</div><div style="color:rgba(255,255,255,.55);font-size:13px;line-height:2;font-family:'Space Mono',monospace;"><div>123 Lê Lợi, Q.1, TP.HCM</div><div>1900 1234</div><div>hotro@autocare.vn</div></div></div>
+        <div><div style="color:#fff;font-weight:700;font-size:14px;margin-bottom:12px;">Hỗ trợ</div><div style="color:rgba(255,255,255,.55);font-size:13px;line-height:2;"><div>Cẩm nang bảo dưỡng xe</div><div>Chính sách đổi trả</div><div>Đặt lịch bảo dưỡng</div></div></div>
+      </div>
+      <div style="text-align:center;color:rgba(255,255,255,.4);font-size:12px;padding-top:18px;font-family:'Space Mono',monospace;">© 2026 AUTOCARE — PHỤ TÙNG & CHĂM SÓC XE CHÍNH HÃNG</div>
+    </footer>
+
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- FRAME 3 — VELOCITY (dark · cinematic · Oswald) -->
+<!-- ============================================================ -->
+<div style="position:absolute; left:2760px; top:64px; width:1280px;">
+  <div data-drags-parent="1" style="display:flex;align-items:center;gap:10px;margin-bottom:14px;font-family:'Be Vietnam Pro';font-size:13px;font-weight:600;color:#475569;">
+    <span style="width:11px;height:11px;border-radius:3px;background:#0A1422;border:1px solid #FF6B00;"></span>
+    PHƯƠNG ÁN 3 · “VELOCITY” — dark cinematic, cao cấp, sản phẩm làm chủ đạo
+  </div>
+  <div style="background:#0A1422;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.3),0 24px 60px -28px rgba(0,0,0,.7);overflow:hidden;">
+
+    <!-- header -->
+    <header style="background:rgba(10,20,34,.9);border-bottom:1px solid rgba(255,255,255,.07);padding:16px 30px;display:flex;align-items:center;gap:22px;">
+      <a style="display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0;cursor:pointer;">
+        <span style="width:38px;height:38px;border-radius:10px;background:#FF6B00;display:grid;place-items:center;color:#fff;font-size:18px;box-shadow:0 0 20px -2px rgba(255,107,0,.6);"><i class="fas fa-gauge-high"></i></span>
+        <span style="font-family:'Oswald';font-weight:700;font-size:23px;color:#fff;letter-spacing:.04em;text-transform:uppercase;">Auto<span style="color:#FF6B00;">Care</span></span>
+      </a>
+      <div style="flex:1;display:flex;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:0 5px 0 15px;max-width:380px;">
+        <i class="fas fa-magnifying-glass" style="color:rgba(255,255,255,.4);font-size:13px;"></i>
+        <input placeholder="Tìm phụ tùng, dầu nhớt, lốp xe..." style="flex:1;border:none;background:transparent;padding:10px 11px;font-size:13.5px;font-family:inherit;outline:none;color:#fff;">
+        <button style="background:#FF6B00;border:none;color:#fff;width:34px;height:34px;border-radius:8px;cursor:pointer;"><i class="fas fa-arrow-right"></i></button>
+      </div>
+      <nav style="display:flex;align-items:center;gap:20px;">
+        <a style="font-size:13.5px;font-weight:600;color:#FF6B00;text-decoration:none;cursor:pointer;">Trang chủ</a>
+        <a style="font-size:13.5px;font-weight:500;color:rgba(255,255,255,.75);text-decoration:none;cursor:pointer;">Cửa hàng</a>
+        <a style="font-size:13.5px;font-weight:500;color:rgba(255,255,255,.75);text-decoration:none;cursor:pointer;">Tra cứu xe</a>
+        <a style="font-size:13.5px;font-weight:500;color:rgba(255,255,255,.75);text-decoration:none;cursor:pointer;">Đặt lịch</a>
+        <a style="font-size:13.5px;font-weight:500;color:rgba(255,255,255,.75);text-decoration:none;cursor:pointer;">Tin tức</a>
+      </nav>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <a style="position:relative;color:#fff;font-size:18px;cursor:pointer;"><i class="fas fa-cart-shopping"></i><span style="position:absolute;top:-8px;right:-10px;background:#FF6B00;color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;">2</span></a>
+        <a style="background:#FF6B00;color:#fff;font-size:13px;font-weight:600;padding:9px 18px;border-radius:9px;text-decoration:none;cursor:pointer;box-shadow:0 0 20px -4px rgba(255,107,0,.6);">Đăng nhập</a>
+      </div>
+    </header>
+
+    <!-- hero cinematic -->
+    <section style="position:relative;overflow:hidden;padding:62px 40px 66px;background:radial-gradient(120% 90% at 80% 30%, #1C3A66 0%, #0E1A2B 45%, #0A1422 100%);">
+      <div style="position:absolute;top:8%;right:6%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle, rgba(255,107,0,.32), transparent 62%);pointer-events:none;"></div>
+      <div style="position:absolute;left:-60px;top:30%;width:80%;height:3px;background:linear-gradient(90deg,transparent,rgba(255,107,0,.5),transparent);transform:skewY(-8deg);pointer-events:none;"></div>
+      <div style="position:absolute;left:-40px;top:46%;width:60%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewY(-8deg);pointer-events:none;"></div>
+      <div style="position:relative;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;max-width:1160px;margin:0 auto;">
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,107,0,.12);border:1px solid rgba(255,107,0,.4);color:#FF8A33;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:22px;"><i class="fas fa-bolt"></i>Hiệu năng · Chính hãng</div>
+          <h1 style="font-family:'Oswald';font-weight:700;font-size:74px;line-height:.94;color:#fff;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px;">Tốc độ<br>trong <span style="color:#FF6B00;">tầm tay</span></h1>
+          <p style="color:rgba(255,255,255,.62);font-size:15.5px;line-height:1.6;max-width:420px;margin:0 0 30px;">Bộ sưu tập phụ tùng hiệu năng cao — dầu nhớt, lốp, ắc quy & động cơ từ những thương hiệu hàng đầu thế giới.</p>
+          <div style="display:flex;gap:13px;align-items:center;">
+            <a style="background:#FF6B00;color:#fff;font-weight:700;font-size:14.5px;padding:15px 28px;border-radius:11px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;box-shadow:0 0 32px -4px rgba(255,107,0,.7);cursor:pointer;">Khám phá ngay <i class="fas fa-arrow-right"></i></a>
+            <a style="color:#fff;font-weight:600;font-size:14.5px;padding:15px 22px;border:1.5px solid rgba(255,255,255,.22);border-radius:11px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;cursor:pointer;"><i class="fas fa-magnifying-glass"></i>Tra cứu xe</a>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <div style="position:absolute;inset:8% 6%;background:radial-gradient(circle, rgba(255,107,0,.4), transparent 65%);filter:blur(8px);"></div>
+          <image-slot id="v3-hero" style="position:relative;width:100%;height:340px;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px -20px rgba(0,0,0,.8);" shape="rounded" radius="18" placeholder="Ảnh sản phẩm nổi bật"></image-slot>
+        </div>
+      </div>
+    </section>
+
+    <!-- trust strip luminous -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);">
+      <div style="padding:20px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.07);"><div style="font-family:'Oswald';font-weight:700;font-size:26px;color:#FF6B00;line-height:1;">5.000+</div><div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:5px;">Sản phẩm chính hãng</div></div>
+      <div style="padding:20px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.07);"><div style="font-family:'Oswald';font-weight:700;font-size:26px;color:#FF6B00;line-height:1;">12.000+</div><div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:5px;">Khách hàng tin dùng</div></div>
+      <div style="padding:20px 24px;text-align:center;border-right:1px solid rgba(255,255,255,.07);"><div style="font-family:'Oswald';font-weight:700;font-size:26px;color:#fff;line-height:1;">Toàn quốc</div><div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:5px;">Giao hàng nhanh</div></div>
+      <div style="padding:20px 24px;text-align:center;"><div style="font-family:'Oswald';font-weight:700;font-size:26px;color:#fff;line-height:1;">12 tháng</div><div style="font-size:12px;color:rgba(255,255,255,.55);margin-top:5px;">Bảo hành chính hãng</div></div>
+    </div>
+
+    <!-- categories dark -->
+    <section style="padding:44px 40px 6px;">
+      <h2 style="font-family:'Oswald';font-weight:700;font-size:30px;text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0 0 20px;">Ngành hàng</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <a style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:22px;text-decoration:none;cursor:pointer;"><span style="width:54px;height:54px;border-radius:14px;background:rgba(255,107,0,.14);color:#FF8A33;display:grid;place-items:center;font-size:22px;"><i class="fas fa-oil-can"></i></span><div><div style="font-family:'Oswald';font-weight:600;font-size:18px;text-transform:uppercase;color:#fff;letter-spacing:.02em;">Dầu nhớt</div><div style="font-size:12.5px;color:rgba(255,255,255,.45);">12 sản phẩm</div></div></a>
+        <a style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:22px;text-decoration:none;cursor:pointer;"><span style="width:54px;height:54px;border-radius:14px;background:rgba(255,107,0,.14);color:#FF8A33;display:grid;place-items:center;font-size:22px;"><i class="fas fa-record-vinyl"></i></span><div><div style="font-family:'Oswald';font-weight:600;font-size:18px;text-transform:uppercase;color:#fff;letter-spacing:.02em;">Lốp xe</div><div style="font-size:12.5px;color:rgba(255,255,255,.45);">9 sản phẩm</div></div></a>
+        <a style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:22px;text-decoration:none;cursor:pointer;"><span style="width:54px;height:54px;border-radius:14px;background:rgba(255,107,0,.14);color:#FF8A33;display:grid;place-items:center;font-size:22px;"><i class="fas fa-car-battery"></i></span><div><div style="font-family:'Oswald';font-weight:600;font-size:18px;text-transform:uppercase;color:#fff;letter-spacing:.02em;">Ắc quy</div><div style="font-size:12.5px;color:rgba(255,255,255,.45);">7 sản phẩm</div></div></a>
+        <a style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:22px;text-decoration:none;cursor:pointer;"><span style="width:54px;height:54px;border-radius:14px;background:rgba(255,107,0,.14);color:#FF8A33;display:grid;place-items:center;font-size:22px;"><i class="fas fa-gears"></i></span><div><div style="font-family:'Oswald';font-weight:600;font-size:18px;text-transform:uppercase;color:#fff;letter-spacing:.02em;">Phụ tùng</div><div style="font-size:12.5px;color:rgba(255,255,255,.45);">24 sản phẩm</div></div></a>
+      </div>
+    </section>
+
+    <!-- products dark -->
+    <section style="padding:38px 40px 10px;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:20px;">
+        <h2 style="font-family:'Oswald';font-weight:700;font-size:30px;text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0;"><i class="fas fa-fire" style="color:#FF6B00;font-size:25px;margin-right:9px;"></i>Bán chạy nhất</h2>
+        <a style="font-size:13px;font-weight:600;color:#FF6B00;text-decoration:none;cursor:pointer;">Xem tất cả <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;">
+        <div style="background:#0F1D31;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;"><div style="position:relative;aspect-ratio:4/3;background:#0B1626;"><span style="position:absolute;top:10px;left:10px;z-index:2;background:#FF6B00;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 16px -2px rgba(255,107,0,.6);"><i class="fas fa-fire"></i>HOT</span><image-slot id="v3-p1" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot></div><div style="padding:15px;display:flex;flex-direction:column;gap:6px;flex:1;"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF8A33;">Phụ tùng động cơ</div><div style="font-size:14.5px;font-weight:600;color:#fff;line-height:1.35;">Bugi NGK Iridium</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);"><span style="font-family:'Oswald';font-weight:700;font-size:20px;color:#FF6B00;">165.000₫</span><button style="width:40px;height:40px;border-radius:11px;border:none;background:rgba(255,107,0,.15);color:#FF8A33;display:grid;place-items:center;cursor:pointer;"><i class="fas fa-cart-plus"></i></button></div></div></div>
+        <div style="background:#0F1D31;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;"><div style="position:relative;aspect-ratio:4/3;background:#0B1626;"><span style="position:absolute;top:10px;left:10px;z-index:2;background:#FF6B00;color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;box-shadow:0 0 16px -2px rgba(255,107,0,.6);"><i class="fas fa-fire"></i>HOT</span><image-slot id="v3-p2" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot></div><div style="padding:15px;display:flex;flex-direction:column;gap:6px;flex:1;"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF8A33;">Lốp xe</div><div style="font-size:14.5px;font-weight:600;color:#fff;line-height:1.35;">Lốp Michelin City Grip 2</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);"><span style="font-family:'Oswald';font-weight:700;font-size:20px;color:#FF6B00;">620.000₫</span><button style="width:40px;height:40px;border-radius:11px;border:none;background:rgba(255,107,0,.15);color:#FF8A33;display:grid;place-items:center;cursor:pointer;"><i class="fas fa-cart-plus"></i></button></div></div></div>
+        <div style="background:#0F1D31;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;"><div style="position:relative;aspect-ratio:4/3;background:#0B1626;"><image-slot id="v3-p3" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot></div><div style="padding:15px;display:flex;flex-direction:column;gap:6px;flex:1;"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF8A33;">Dầu nhớt</div><div style="font-size:14.5px;font-weight:600;color:#fff;line-height:1.35;">Dầu nhớt Motul 5100 4T 10W-40</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);"><span style="font-family:'Oswald';font-weight:700;font-size:20px;color:#FF6B00;">175.000₫</span><button style="width:40px;height:40px;border-radius:11px;border:none;background:rgba(255,107,0,.15);color:#FF8A33;display:grid;place-items:center;cursor:pointer;"><i class="fas fa-cart-plus"></i></button></div></div></div>
+        <div style="background:#0F1D31;border:1px solid rgba(255,255,255,.08);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;"><div style="position:relative;aspect-ratio:4/3;background:#0B1626;"><image-slot id="v3-p4" style="width:100%;height:100%;" shape="rect" placeholder="Ảnh"></image-slot></div><div style="padding:15px;display:flex;flex-direction:column;gap:6px;flex:1;"><div style="font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#FF8A33;">Ắc quy</div><div style="font-size:14.5px;font-weight:600;color:#fff;line-height:1.35;">Ắc quy GS GTZ5S (12V-3.5Ah)</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);"><span style="font-family:'Oswald';font-weight:700;font-size:20px;color:#FF6B00;">320.000₫</span><button style="width:40px;height:40px;border-radius:11px;border:none;background:rgba(255,107,0,.15);color:#FF8A33;display:grid;place-items:center;cursor:pointer;"><i class="fas fa-cart-plus"></i></button></div></div></div>
+      </div>
+    </section>
+
+    <!-- service banner -->
+    <section style="padding:36px 40px 44px;">
+      <div style="position:relative;overflow:hidden;background:linear-gradient(125deg,#1C3A66 0%,#0E1A2B 100%);border:1px solid rgba(255,107,0,.35);border-radius:18px;padding:34px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+        <div style="position:absolute;right:-30px;top:-40px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,0,.3),transparent 65%);"></div>
+        <div style="position:relative;">
+          <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,107,0,.2);color:#FF8A33;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px;"><i class="fas fa-wrench"></i>Dịch vụ garage</div>
+          <h3 style="font-family:'Oswald';font-weight:700;font-size:30px;text-transform:uppercase;letter-spacing:.02em;color:#fff;margin:0 0 6px;">Đặt lịch bảo dưỡng</h3>
+          <p style="color:rgba(255,255,255,.65);font-size:14.5px;margin:0;">Thay nhớt, thay lốp, kiểm tra tổng quát — đặt lịch 30 giây, không cần chờ.</p>
+        </div>
+        <a style="position:relative;background:#FF6B00;color:#fff;font-weight:700;font-size:15px;padding:15px 28px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;white-space:nowrap;box-shadow:0 0 32px -4px rgba(255,107,0,.7);cursor:pointer;"><i class="fas fa-calendar-check"></i>Đặt lịch ngay</a>
+      </div>
+    </section>
+
+    <!-- footer -->
+    <footer style="background:#070F1C;padding:40px 40px 30px;border-top:1px solid rgba(255,255,255,.06);">
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:30px;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.07);">
+        <div><div style="font-family:'Oswald';font-weight:700;font-size:21px;color:#fff;text-transform:uppercase;letter-spacing:.03em;margin-bottom:10px;"><i class="fas fa-gauge-high" style="color:#FF6B00;margin-right:7px;"></i>AutoCare</div><p style="color:rgba(255,255,255,.5);font-size:13px;line-height:1.6;margin:0;max-width:300px;">Hệ thống phân phối phụ tùng & chăm sóc xe — dầu nhớt, lốp xe, phụ tùng chính hãng.</p></div>
+        <div><div style="color:#fff;font-weight:700;font-size:14px;margin-bottom:12px;">Liên hệ</div><div style="color:rgba(255,255,255,.5);font-size:13px;line-height:2;"><div><i class="fas fa-location-dot" style="color:#FF6B00;width:18px;"></i>123 Lê Lợi, Quận 1, TP.HCM</div><div><i class="fas fa-phone" style="color:#FF6B00;width:18px;"></i>1900 1234</div><div><i class="fas fa-envelope" style="color:#FF6B00;width:18px;"></i>hotro@autocare.vn</div></div></div>
+        <div><div style="color:#fff;font-weight:700;font-size:14px;margin-bottom:12px;">Hỗ trợ</div><div style="color:rgba(255,255,255,.5);font-size:13px;line-height:2;"><div>Cẩm nang bảo dưỡng xe</div><div>Chính sách đổi trả</div><div>Đặt lịch bảo dưỡng</div></div></div>
+      </div>
+      <div style="text-align:center;color:rgba(255,255,255,.38);font-size:12px;padding-top:18px;">© 2026 AutoCare — Phụ tùng & chăm sóc xe chính hãng.</div>
+    </footer>
+
+  </div>
+</div>
+
+</x-dc>
+</body>
+</html>

@@ -3,10 +3,11 @@ using CMS.Backend.Services;
 using CMS.Data;
 using CMS.Data.Entities;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers.Api
 {
-    // Web API đặt lịch bảo dưỡng cho ReactJS (trang "Đặt lịch gara")
+    /// <summary>Web API đặt lịch bảo dưỡng cho ReactJS: loại dịch vụ, khung giờ, và tạo lịch hẹn.</summary>
     [Route("api/[controller]")]
     [ApiController]
     public class AppointmentsController : ControllerBase
@@ -31,19 +32,50 @@ namespace CMS.Backend.Controllers.Api
             "Sửa chữa khác"
         };
 
-        // GET /api/appointments/services -> danh sách loại dịch vụ
+        /// <summary>Danh sách loại dịch vụ bảo dưỡng.</summary>
         [HttpGet("services")]
         public IActionResult GetServices() => Ok(ServiceTypes);
 
-        // POST /api/appointments -> tạo lịch hẹn mới
+        /// <summary>Các khung giờ còn mở &amp; còn chỗ để khách chọn ở bước "Ngày giờ".</summary>
+        [HttpGet("slots")]
+        public async Task<IActionResult> GetSlots()
+        {
+            var now = DateTime.Now;
+            // Lọc "còn chỗ" NGAY trong Where (trên s.Appointments.Count) để EF Core dịch được sang SQL,
+            // tránh lọc trên cột tính toán sau Select.
+            var slots = await _context.AppointmentSlots
+                .Where(s => s.IsActive && s.StartTime > now && s.Appointments!.Count < s.Capacity)
+                .OrderBy(s => s.StartTime)
+                .Select(s => new
+                {
+                    s.Id,
+                    s.StartTime,
+                    s.Capacity,
+                    Booked = s.Appointments!.Count,
+                    Remaining = s.Capacity - s.Appointments!.Count
+                })
+                .ToListAsync();
+
+            return Ok(slots);
+        }
+
+        /// <summary>Tạo lịch hẹn mới theo khung giờ đã chọn (kiểm tra còn chỗ).</summary>
         [HttpPost]
         public async Task<IActionResult> Book([FromBody] BookAppointmentRequest req)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
-            // Không cho đặt lịch trong quá khứ
-            if (req.AppointmentDate < DateTime.Now)
-                return BadRequest(new { message = "Thời gian hẹn phải ở tương lai." });
+            // Khung giờ phải tồn tại, đang mở, ở tương lai và còn chỗ
+            var slot = await _context.AppointmentSlots
+                .Include(s => s.Appointments)
+                .FirstOrDefaultAsync(s => s.Id == req.AppointmentSlotId);
+
+            if (slot == null || !slot.IsActive)
+                return BadRequest(new { message = "Khung giờ không còn khả dụng, vui lòng chọn khung khác." });
+            if (slot.StartTime < DateTime.Now)
+                return BadRequest(new { message = "Khung giờ đã qua, vui lòng chọn khung khác." });
+            if ((slot.Appointments?.Count ?? 0) >= slot.Capacity)
+                return BadRequest(new { message = "Khung giờ này đã đầy, vui lòng chọn khung khác." });
 
             var appt = new Appointment
             {
@@ -52,7 +84,8 @@ namespace CMS.Backend.Controllers.Api
                 Phone = req.Phone.Trim(),
                 VehicleInfo = req.VehicleInfo.Trim(),
                 ServiceType = req.ServiceType,
-                AppointmentDate = req.AppointmentDate,
+                AppointmentSlotId = slot.Id,
+                AppointmentDate = slot.StartTime,   // giờ hẹn lấy từ khung đã chọn
                 Notes = req.Notes,
                 Status = 0,
                 CreatedDate = DateTime.Now

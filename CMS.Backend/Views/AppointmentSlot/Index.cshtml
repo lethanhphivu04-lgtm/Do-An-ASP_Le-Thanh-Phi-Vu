@@ -1,0 +1,65 @@
+@model IEnumerable<CMS.Data.Entities.AppointmentSlot>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Khung giờ nhận lịch";
+    bool showPast = ViewBag.ShowPast ?? false;
+}
+<div class="ac-card">
+    <div class="ac-card-body">
+        <div class="tw-flex tw-flex-wrap tw-gap-2 tw-justify-between tw-items-center tw-mb-4">
+            <h2 class="ac-card-title">Khung giờ nhận đặt lịch (@Model.Count())</h2>
+            <div class="tw-flex tw-gap-2">
+                <a asp-action="Index" asp-route-showPast="@(!showPast)" class="ac-btn ac-btn-sm ac-btn-outline">
+                    <i class="fas fa-clock-rotate-left"></i> @(showPast ? "Ẩn khung đã qua" : "Hiện khung đã qua")
+                </a>
+                <a asp-action="Generate" class="ac-btn ac-btn-sm ac-btn-secondary"><i class="fas fa-layer-group"></i> Tạo loạt</a>
+                <a asp-action="Create" class="ac-btn ac-btn-sm ac-btn-primary"><i class="fas fa-plus"></i> Thêm khung giờ</a>
+            </div>
+        </div>
+
+        <div class="tw-overflow-x-auto">
+            <table class="ac-table">
+                <thead>
+                    <tr>
+                        <th>Ngày</th><th>Giờ</th><th>Sức chứa</th><th>Đã đặt</th><th>Còn lại</th>
+                        <th>Trạng thái</th><th style="width:150px">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var s in Model)
+                {
+                    var booked = s.Appointments?.Count ?? 0;
+                    var remaining = s.Capacity - booked;
+                    <tr>
+                        <td class="tw-font-semibold">@s.StartTime.ToString("dd/MM/yyyy") <span class="ac-muted">(@s.StartTime.ToString("ddd"))</span></td>
+                        <td>@s.StartTime.ToString("HH:mm")</td>
+                        <td>@s.Capacity</td>
+                        <td>@booked</td>
+                        <td>
+                            @if (remaining <= 0) { <span class="ac-badge ac-badge-warning">Đã đầy</span> }
+                            else { <span class="ac-badge ac-badge-info">@remaining</span> }
+                        </td>
+                        <td>
+                            @if (s.IsActive) { <span class="ac-badge ac-badge-success">Đang mở</span> }
+                            else { <span class="ac-badge ac-badge-secondary">Tạm dừng</span> }
+                        </td>
+                        <td>
+                            <div class="tw-flex tw-gap-1">
+                                <a asp-action="Edit" asp-route-id="@s.Id" class="ac-btn ac-btn-sm ac-btn-warning"><i class="fas fa-edit"></i></a>
+                                <form asp-action="Delete" asp-route-id="@s.Id" method="post" onsubmit="return confirm('Xóa khung giờ này?');">
+                                    @Html.AntiForgeryToken()
+                                    <button class="ac-btn ac-btn-sm ac-btn-danger" @(booked > 0 ? "disabled title='Đang có lịch hẹn'" : "")><i class="fas fa-trash"></i></button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <p class="ac-muted tw-text-center tw-py-4 tw-mb-0">Chưa có khung giờ nào. Bấm <strong>Tạo loạt</strong> để sinh nhanh khung giờ cho một ngày.</p>
+        }
+    </div>
+</div>

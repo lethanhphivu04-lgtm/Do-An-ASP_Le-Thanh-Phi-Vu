@@ -41,7 +41,13 @@ namespace CMS.Data.Entities
 
         public DateTime CreatedDate { get; set; } = DateTime.Now;
 
+        // Khung giờ (do admin tạo) mà lịch hẹn này được đặt vào. Null với dữ liệu cũ / đặt tự do.
+        public int? AppointmentSlotId { get; set; }
+
         [ForeignKey("CustomerId")]
         public virtual Customer? Customer { get; set; }
+
+        [ForeignKey("AppointmentSlotId")]
+        public virtual AppointmentSlot? AppointmentSlot { get; set; }
     }
 }

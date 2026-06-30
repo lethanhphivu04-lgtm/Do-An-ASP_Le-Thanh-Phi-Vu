@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers.Api
 {
-    // Web API danh mục bài viết (blog) cho ReactJS
+    /// <summary>Web API danh mục bài viết (blog) cho ReactJS.</summary>
     [Route("api/[controller]")]
     [ApiController]
     public class CategoriesController : ControllerBase
@@ -12,7 +12,7 @@ namespace CMS.Backend.Controllers.Api
         private readonly ApplicationDbContext _context;
         public CategoriesController(ApplicationDbContext context) => _context = context;
 
-        // GET /api/categories  -> danh sách danh mục blog
+        /// <summary>Danh sách danh mục bài viết (blog).</summary>
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {

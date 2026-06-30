@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers.Api
 {
-    // Web API tra cứu dòng xe ↔ phụ tùng tương thích cho ReactJS (trang "Tra cứu xe")
+    /// <summary>Web API tra cứu dòng xe ↔ phụ tùng tương thích cho ReactJS (trang "Tra cứu xe").</summary>
     [Route("api/[controller]")]
     [ApiController]
     public class VehiclesController : ControllerBase
@@ -12,7 +12,7 @@ namespace CMS.Backend.Controllers.Api
         private readonly ApplicationDbContext _context;
         public VehiclesController(ApplicationDbContext context) => _context = context;
 
-        // GET /api/vehicles?brand=&keyword= -> danh sách dòng xe (có lọc)
+        /// <summary>Danh sách dòng xe (lọc theo hãng / từ khóa).</summary>
         [HttpGet]
         public async Task<IActionResult> GetAll([FromQuery] string? brand, [FromQuery] string? keyword)
         {
@@ -40,7 +40,7 @@ namespace CMS.Backend.Controllers.Api
             return Ok(list);
         }
 
-        // GET /api/vehicles/brands -> danh sách hãng xe (cho dropdown lọc)
+        /// <summary>Danh sách hãng xe cho dropdown lọc.</summary>
         [HttpGet("brands")]
         public async Task<IActionResult> GetBrands()
         {
@@ -52,7 +52,45 @@ namespace CMS.Backend.Controllers.Api
             return Ok(brands);
         }
 
-        // GET /api/vehicles/{id} -> chi tiết dòng xe + danh sách phụ tùng tương thích
+        /// <summary>Tra ngược: các dòng xe lắp vừa một phụ tùng (widget kiểm tra tương thích).</summary>
+        [HttpGet("by-product/{productId:int}")]
+        public async Task<IActionResult> GetByProduct(int productId)
+        {
+            var product = await _context.Products
+                .Where(p => p.Id == productId)
+                .Select(p => new
+                {
+                    p.Id,
+                    p.Name,
+                    p.ImageUrl,
+                    CategoryProductName = p.CategoryProduct != null ? p.CategoryProduct.Name : null
+                })
+                .FirstOrDefaultAsync();
+
+            if (product == null)
+                return NotFound(new { message = "Sản phẩm không tồn tại." });
+
+            // Đi qua bảng nối VehicleParts theo ProductId -> seek chỉ mục, không quét toàn bảng
+            var vehicles = await _context.VehicleParts
+                .Where(vp => vp.ProductId == productId)
+                .OrderBy(vp => vp.Vehicle!.Brand).ThenBy(vp => vp.Vehicle!.Model)
+                .Select(vp => new
+                {
+                    vp.Vehicle!.Id,
+                    vp.Vehicle.Brand,
+                    vp.Vehicle.Model,
+                    vp.Vehicle.Year,
+                    vp.Vehicle.Description,
+                    vp.Vehicle.ImageUrl,
+                    PartCount = vp.Vehicle.VehicleParts!.Count,
+                    vp.Note
+                })
+                .ToListAsync();
+
+            return Ok(new { product, vehicles });
+        }
+
+        /// <summary>Chi tiết dòng xe + danh sách phụ tùng tương thích.</summary>
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetDetail(int id)
         {

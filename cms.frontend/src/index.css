@@ -1,16 +1,9 @@
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background: #f6f8fa;
-  color: #212529;
-  -webkit-font-smoothing: antialiased;
-}
+/* index.css — chỉ giữ những gì theme.css chưa cover */
 
-.product-card { transition: transform .15s, box-shadow .15s; }
-.product-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12) !important; }
-
-.category-circle { transition: border-color .15s; }
-a:hover .category-circle { border-color: #0d6efd !important; }
-
+/* Blog content styling */
 .blog-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 12px 0; }
-.blog-content p { margin-bottom: 1rem; line-height: 1.8; }
+.blog-content p   { margin-bottom: 1rem; line-height: 1.8; }
+
+/* Category circle (legacy, nếu còn dùng) */
+.category-circle { transition: border-color .15s; }
+a:hover .category-circle { border-color: var(--ac-accent, #FF6B00) !important; }

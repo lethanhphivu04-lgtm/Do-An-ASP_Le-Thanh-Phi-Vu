@@ -1,16 +1,19 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import vehicleService from '../../services/vehicleService';
 import { imageUrl, formatPrice, onImgError } from '../../utils/imageUrl';
 
 function VehicleLookup() {
     const { addToCart } = useCart();
+    const [searchParams] = useSearchParams();
+    const productId = searchParams.get('productId'); // tới từ widget trang chi tiết sản phẩm
 
     const [brands, setBrands] = useState([]);
     const [vehicles, setVehicles] = useState([]);
     const [brand, setBrand] = useState('');
     const [keyword, setKeyword] = useState('');
+    const [productFilter, setProductFilter] = useState(null); // phụ tùng đang lọc theo (chế độ tra ngược)
     const [selected, setSelected] = useState(null); // chi tiết dòng xe + phụ tùng
     const [loading, setLoading] = useState(false);
     const [loadingDetail, setLoadingDetail] = useState(false);
@@ -29,8 +32,19 @@ function VehicleLookup() {
             .finally(() => setLoading(false));
     }, [brand, keyword]);
 
-    // Tự nạp lại khi đổi hãng xe (và lần đầu mount với brand rỗng)
-    useEffect(() => { loadVehicles(); }, [brand]); // eslint-disable-line react-hooks/exhaustive-deps
+    // Chế độ TRA NGƯỢC: khi có productId -> chỉ hiện các dòng xe lắp vừa phụ tùng đó
+    useEffect(() => {
+        if (!productId) { setProductFilter(null); return; }
+        setLoading(true);
+        setSelected(null);
+        vehicleService.getByProduct(productId)
+            .then((d) => { setProductFilter(d.product); setVehicles(d.vehicles || []); })
+            .catch(() => { setProductFilter(null); setVehicles([]); })
+            .finally(() => setLoading(false));
+    }, [productId]);
+
+    // Tự nạp lại khi đổi hãng xe (bỏ qua khi đang ở chế độ tra ngược theo phụ tùng)
+    useEffect(() => { if (!productId) loadVehicles(); }, [brand, productId]); // eslint-disable-line react-hooks/exhaustive-deps
 
     const selectVehicle = (id) => {
         setLoadingDetail(true);
@@ -43,8 +57,23 @@ function VehicleLookup() {
 
     return (
         <div className="container py-4">
-            <h3 className="fw-bold mb-1">Tra cứu phụ tùng theo dòng xe</h3>
+            <h3 className="section-title mb-1">Tra cứu phụ tùng theo dòng xe</h3>
             <p className="text-muted">Chọn dòng xe của bạn để xem các phụ tùng tương thích (dầu nhớt, lốp, bugi...).</p>
+
+            {/* Banner chế độ tra ngược: lọc theo 1 phụ tùng cụ thể */}
+            {productFilter && (
+                <div className="compat-widget mb-4 d-flex align-items-center gap-3">
+                    <img src={imageUrl(productFilter.imageUrl)} alt={productFilter.name} onError={onImgError}
+                        style={{ width: 56, height: 56, objectFit: 'cover', borderRadius: 10 }} />
+                    <div className="flex-grow-1">
+                        <div className="small text-muted">Các dòng xe lắp vừa phụ tùng</div>
+                        <div className="fw-bold">{productFilter.name}</div>
+                    </div>
+                    <Link to="/lookup" className="btn btn-outline-secondary btn-sm flex-shrink-0">
+                        <i className="fas fa-list me-1"></i> Xem tất cả dòng xe
+                    </Link>
+                </div>
+            )}
 
             {/* Chi tiết phụ tùng tương thích của dòng xe đã chọn */}
             {selected && (
@@ -98,23 +127,25 @@ function VehicleLookup() {
                 </div>
             )}
 
-            {/* Bộ lọc */}
-            <div className="row g-2 mb-4">
-                <div className="col-md-4">
-                    <select className="form-select" value={brand} onChange={(e) => setBrand(e.target.value)}>
-                        <option value="">Tất cả hãng xe</option>
-                        {brands.map((b) => <option key={b} value={b}>{b}</option>)}
-                    </select>
+            {/* Bộ lọc (ẩn khi đang lọc theo phụ tùng cụ thể) */}
+            {!productFilter && (
+                <div className="row g-2 mb-4">
+                    <div className="col-md-4">
+                        <select className="form-select" value={brand} onChange={(e) => setBrand(e.target.value)}>
+                            <option value="">Tất cả hãng xe</option>
+                            {brands.map((b) => <option key={b} value={b}>{b}</option>)}
+                        </select>
+                    </div>
+                    <div className="col-md-6">
+                        <input className="form-control" placeholder="Tìm theo hãng / dòng xe..."
+                            value={keyword} onChange={(e) => setKeyword(e.target.value)}
+                            onKeyDown={(e) => e.key === 'Enter' && loadVehicles()} />
+                    </div>
+                    <div className="col-md-2 d-grid">
+                        <button className="btn btn-primary" onClick={loadVehicles}><i className="fas fa-search"></i> Tìm</button>
+                    </div>
                 </div>
-                <div className="col-md-6">
-                    <input className="form-control" placeholder="Tìm theo hãng / dòng xe..."
-                        value={keyword} onChange={(e) => setKeyword(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && loadVehicles()} />
-                </div>
-                <div className="col-md-2 d-grid">
-                    <button className="btn btn-primary" onClick={loadVehicles}><i className="fas fa-search"></i> Tìm</button>
-                </div>
-            </div>
+            )}
 
             {/* Danh sách dòng xe */}
             {loading ? (
@@ -122,7 +153,7 @@ function VehicleLookup() {
             ) : vehicles.length === 0 ? (
                 <div className="text-center text-muted py-5">
                     <i className="fas fa-car-on fa-2x mb-2"></i>
-                    <p>Không tìm thấy dòng xe phù hợp.</p>
+                    <p>{productFilter ? 'Chưa có dòng xe nào được ghi nhận lắp vừa phụ tùng này.' : 'Không tìm thấy dòng xe phù hợp.'}</p>
                 </div>
             ) : (
                 <div className="row g-3">
@@ -135,6 +166,9 @@ function VehicleLookup() {
                                     <h6 className="fw-bold mb-0">{v.brand} {v.model}</h6>
                                     {v.year && <span className="text-muted small">Đời {v.year}</span>}
                                     <span className="badge bg-info align-self-start my-2">{v.partCount} phụ tùng tương thích</span>
+                                    {productFilter && v.note && (
+                                        <div className="small text-success mb-1"><i className="fas fa-circle-check me-1"></i>{v.note}</div>
+                                    )}
                                     {v.description && <p className="text-muted small">{v.description}</p>}
                                     <button className="btn btn-sm btn-primary mt-auto" onClick={() => selectVehicle(v.id)}
                                         disabled={loadingDetail}>

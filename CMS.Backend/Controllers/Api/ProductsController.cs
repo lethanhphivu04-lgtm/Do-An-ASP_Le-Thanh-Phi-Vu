@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers.Api
 {
-    // Web API sản phẩm cho ReactJS (Shop, ProductDetail, ProductGrid trang chủ)
+    /// <summary>Web API sản phẩm cho ReactJS (Shop, ProductDetail, ProductGrid trang chủ).</summary>
     [Route("api/[controller]")]
     [ApiController]
     public class ProductsController : ControllerBase
@@ -12,8 +12,7 @@ namespace CMS.Backend.Controllers.Api
         private readonly ApplicationDbContext _context;
         public ProductsController(ApplicationDbContext context) => _context = context;
 
-        // GET /api/products?categoryProductId=&keyword=&minPrice=&maxPrice=
-        // Lọc động phía SQL: theo ngành hàng, từ khóa tên, khoảng giá
+        /// <summary>Danh sách sản phẩm; lọc động theo ngành hàng / từ khóa tên / khoảng giá.</summary>
         [HttpGet]
         public async Task<IActionResult> GetAll(
             [FromQuery] int? categoryProductId,
@@ -36,7 +35,7 @@ namespace CMS.Backend.Controllers.Api
             return Ok(list.Select(ToDto));
         }
 
-        // GET /api/products/{id} -> chi tiết 1 sản phẩm
+        /// <summary>Chi tiết một sản phẩm theo Id.</summary>
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetDetail(int id)
         {
@@ -49,7 +48,7 @@ namespace CMS.Backend.Controllers.Api
             return Ok(ToDto(product));
         }
 
-        // GET /api/products/new -> 3 sản phẩm mới nhất (khu "Sản phẩm mới" trang chủ)
+        /// <summary>3 sản phẩm mới nhất cho khu "Sản phẩm mới" trang chủ.</summary>
         [HttpGet("new")]
         public async Task<IActionResult> GetNewest()
         {
@@ -61,7 +60,7 @@ namespace CMS.Backend.Controllers.Api
             return Ok(list.Select(ToDto));
         }
 
-        // GET /api/products/hot -> 3 sản phẩm bán chạy (IsHot) cho khu "Hot" trang chủ
+        /// <summary>3 sản phẩm bán chạy (IsHot) cho khu "Hot" trang chủ.</summary>
         [HttpGet("hot")]
         public async Task<IActionResult> GetHot()
         {

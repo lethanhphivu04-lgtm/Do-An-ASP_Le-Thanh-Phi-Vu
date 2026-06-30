@@ -11,6 +11,17 @@
             <div class="ac-col"><i class="fas fa-phone"></i> @(Model.Phone ?? "—")</div>
             <div class="ac-col"><i class="fas fa-location-dot"></i> @(Model.Address ?? "—")</div>
         </div>
+        <div class="tw-mt-3">
+            @if (Model.ConsentAgreedAt != null)
+            {
+                <span class="ac-badge ac-badge-success"><i class="fas fa-shield-halved"></i> Đã đồng ý Điều khoản &amp; Chính sách</span>
+                <span class="ac-muted tw-text-sm tw-ml-2">@Model.ConsentAgreedAt.Value.ToString("dd/MM/yyyy HH:mm") · phiên bản @Model.ConsentVersion</span>
+            }
+            else
+            {
+                <span class="ac-badge ac-badge-secondary"><i class="fas fa-circle-question"></i> Chưa ghi nhận đồng ý</span>
+            }
+        </div>
     </div>
 </div>
 

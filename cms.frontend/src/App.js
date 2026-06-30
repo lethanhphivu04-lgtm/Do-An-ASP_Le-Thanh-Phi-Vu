@@ -17,6 +17,8 @@ import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import Appointment from './pages/Appointment';
 import VehicleLookup from './pages/VehicleLookup';
+import Orders from './pages/Orders';
+import Profile from './pages/Profile';
 
 // Bố cục chung: Header trên cùng, nội dung ở giữa, Footer dưới cùng
 function Layout() {
@@ -55,6 +57,8 @@ function App() {
                             <Route path="/blog" element={<Blog />} />
                             <Route path="/blog/:id" element={<BlogDetail />} />
                             <Route path="/lookup" element={<VehicleLookup />} />
+                            {/* Alias: nút "Kiểm tra tương thích" ở trang sản phẩm dùng đường dẫn mô tả này */}
+                            <Route path="/vehicle-lookup" element={<VehicleLookup />} />
                             <Route path="/appointment" element={<Appointment />} />
                             <Route path="/cart" element={<Cart />} />
                             <Route path="/checkout" element={<Checkout />} />
@@ -62,6 +66,8 @@ function App() {
                             <Route path="/register" element={<Register />} />
                             <Route path="/forgot-password" element={<ForgotPassword />} />
                             <Route path="/reset-password" element={<ResetPassword />} />
+                            <Route path="/orders" element={<Orders />} />
+                            <Route path="/account" element={<Profile />} />
                             <Route path="*" element={<ComingSoon />} />
                         </Route>
                     </Routes>

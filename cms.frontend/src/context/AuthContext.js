@@ -16,13 +16,19 @@ export function AuthProvider({ children }) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     };
 
+    // Cập nhật lại thông tin khách hàng đang đăng nhập (sau khi sửa hồ sơ)
+    const updateCustomer = (data) => {
+        setCustomer(data);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    };
+
     const logout = () => {
         setCustomer(null);
         localStorage.removeItem(STORAGE_KEY);
     };
 
     return (
-        <AuthContext.Provider value={{ customer, login, logout, isLoggedIn: !!customer }}>
+        <AuthContext.Provider value={{ customer, login, updateCustomer, logout, isLoggedIn: !!customer }}>
             {children}
         </AuthContext.Provider>
     );

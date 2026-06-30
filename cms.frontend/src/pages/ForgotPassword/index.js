@@ -22,26 +22,42 @@ function ForgotPassword() {
     };
 
     return (
-        <div className="container py-5" style={{ maxWidth: 420 }}>
-            <div className="card border-0 shadow-sm">
-                <div className="card-body p-4">
-                    <h4 className="fw-bold text-center mb-2">Quên mật khẩu</h4>
-                    <p className="text-muted small text-center mb-4">Nhập email đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu.</p>
-                    {message && <div className={`alert alert-${message.type} py-2`}>{message.text}</div>}
-                    <form onSubmit={handleSubmit}>
-                        <div className="mb-3">
-                            <label className="form-label">Email</label>
-                            <input type="email" className="form-control" required
-                                value={email} onChange={(e) => setEmail(e.target.value)} />
-                        </div>
-                        <button className="btn btn-primary w-100" disabled={loading}>
-                            {loading ? 'Đang gửi...' : 'Gửi liên kết đặt lại'}
-                        </button>
-                    </form>
-                    <p className="text-center small mt-3 mb-0">
-                        <Link to="/login">Quay lại đăng nhập</Link>
-                    </p>
+        <div className="ac-auth-wrap">
+            <div className="ac-auth-card">
+                <div className="ac-auth-logo">
+                    <i className="fas fa-car-side" aria-hidden="true"></i>AutoCare
                 </div>
+
+                <h1 className="h5 fw-bold text-center mb-1" style={{ color: 'var(--ac-ink)' }}>
+                    Quên mật khẩu
+                </h1>
+                <p className="text-center mb-4" style={{ color: 'var(--ac-text-2)', fontSize: '.88rem' }}>
+                    Nhập email đăng ký, chúng tôi sẽ gửi liên kết đặt lại mật khẩu.
+                </p>
+
+                {message && (
+                    <div className={`alert alert-${message.type} d-flex align-items-center gap-2 py-2 mb-3`} role="alert">
+                        <i className={`fas ${message.type === 'success' ? 'fa-envelope-circle-check' : 'fa-circle-exclamation'}`} aria-hidden="true"></i>
+                        <span>{message.text}</span>
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit} noValidate>
+                    <div className="mb-4">
+                        <label htmlFor="fp-email" className="form-label">Email</label>
+                        <input id="fp-email" type="email" className="form-control" placeholder="ten@email.com" required
+                            autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                    </div>
+                    <button type="submit" className="btn btn-primary w-100 btn-lg" disabled={loading}>
+                        {loading
+                            ? <><span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Đang gửi...</>
+                            : 'Gửi liên kết đặt lại'}
+                    </button>
+                </form>
+
+                <p className="text-center mt-4 mb-0" style={{ fontSize: '.88rem', color: 'var(--ac-text-2)' }}>
+                    <Link to="/login" style={{ fontWeight: 600 }}>Quay lại đăng nhập</Link>
+                </p>
             </div>
         </div>
     );

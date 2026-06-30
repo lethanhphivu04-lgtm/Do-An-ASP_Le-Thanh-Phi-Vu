@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers.Api
 {
-    // Web API bài viết tin tức cho ReactJS (trang Blog & BlogDetail)
+    /// <summary>Web API bài viết tin tức cho ReactJS (trang Blog & BlogDetail).</summary>
     [Route("api/[controller]")]
     [ApiController]
     public class PostsController : ControllerBase
@@ -12,7 +12,7 @@ namespace CMS.Backend.Controllers.Api
         private readonly ApplicationDbContext _context;
         public PostsController(ApplicationDbContext context) => _context = context;
 
-        // GET /api/posts?categoryId=  -> danh sách bài viết, lọc theo danh mục nếu có
+        /// <summary>Danh sách bài viết; lọc theo danh mục nếu có.</summary>
         [HttpGet]
         public async Task<IActionResult> GetAll([FromQuery] int? categoryId)
         {
@@ -32,7 +32,7 @@ namespace CMS.Backend.Controllers.Api
             return Ok(data);
         }
 
-        // GET /api/posts/{id}  -> chi tiết bài viết (kèm Content HTML từ CKEditor)
+        /// <summary>Chi tiết bài viết (kèm Content HTML từ CKEditor).</summary>
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetDetail(int id)
         {

@@ -17,19 +17,12 @@
     @* Đặt class dark trên <html> ngay lập tức để tránh nháy sáng khi tải trang *@
     <script>if (localStorage.getItem('ac-dark') === '1') document.documentElement.classList.add('dark');</script>
 
-    @* Bootstrap giữ lại cho các trang CRUD; Tailwind (prefix tw-) cho shell + dashboard *@
+    @* Bootstrap cho CRUD; admin-tailwind.css (local, pre-compiled) thay thế Tailwind CDN *@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            prefix: 'tw-',
-            darkMode: 'class',
-            corePlugins: { preflight: false }, // không reset để Bootstrap (trang CRUD) còn hoạt động
-            theme: { extend: { fontFamily: { sans: ['Segoe UI', 'system-ui', 'sans-serif'] } } }
-        };
-    </script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="~/css/admin-tailwind.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
     <style>
         [x-cloak] { display: none !important; }
         /* Bù lại vài reset bị tắt preflight cho đẹp trong vùng Tailwind */
@@ -160,6 +153,8 @@
             <p class="tw-px-3 tw-pt-4 tw-pb-1 tw-text-xs tw-uppercase tw-tracking-wider tw-text-gray-500">Dịch vụ AutoCare</p>
             <a asp-controller="Appointment" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("Appointment")">
                 <i class="fas fa-calendar-check tw-w-5 tw-text-center"></i> Lịch hẹn gara</a>
+            <a asp-controller="AppointmentSlot" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("AppointmentSlot")">
+                <i class="fas fa-business-time tw-w-5 tw-text-center"></i> Khung giờ hẹn</a>
             <a asp-controller="Vehicle" asp-action="Index" class="tw-flex tw-items-center tw-gap-3 tw-px-3 tw-py-2.5 tw-rounded-lg tw-transition @nav("Vehicle")">
                 <i class="fas fa-car-side tw-w-5 tw-text-center"></i> Dòng xe & phụ tùng</a>
 

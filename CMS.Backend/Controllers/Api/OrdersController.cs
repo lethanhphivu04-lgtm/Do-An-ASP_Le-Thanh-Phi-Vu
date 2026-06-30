@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CMS.Backend.Controllers.Api
 {
-    // Web API đặt hàng cho ReactJS (luồng Checkout)
+    /// <summary>Web API đặt hàng cho ReactJS (luồng Checkout): tạo đơn + trừ tồn kho, và lịch sử đơn của khách.</summary>
     [Route("api/[controller]")]
     [ApiController]
     public class OrdersController : ControllerBase
@@ -21,7 +21,7 @@ namespace CMS.Backend.Controllers.Api
             _email = email;
         }
 
-        // POST /api/orders -> tạo đơn hàng mới + trừ tồn kho (trong 1 transaction)
+        /// <summary>Tạo đơn hàng mới + trừ tồn kho trong một transaction; gửi email xác nhận.</summary>
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] CheckoutRequest req)
         {
@@ -49,6 +49,7 @@ namespace CMS.Backend.Controllers.Api
                 CustomerId = req.CustomerId,
                 OrderDate = DateTime.Now,
                 Status = 0, // Chờ duyệt
+                PaymentMethod = req.PaymentMethod,
                 Notes = req.Notes,
                 OrderDetails = new List<OrderDetail>()
             };
@@ -87,6 +88,35 @@ namespace CMS.Backend.Controllers.Api
             catch { /* đã log trong EmailService */ }
 
             return Ok(new { orderId = order.Id, total, message = "Đặt hàng thành công!" });
+        }
+
+        /// <summary>Lịch sử đơn hàng của một khách hàng.</summary>
+        [HttpGet("my/{customerId}")]
+        public async Task<IActionResult> GetMyOrders(int customerId)
+        {
+            var orders = await _context.Orders
+                .Where(o => o.CustomerId == customerId)
+                .OrderByDescending(o => o.OrderDate)
+                .Select(o => new
+                {
+                    o.Id,
+                    o.OrderDate,
+                    o.Status,
+                    o.PaymentMethod,
+                    o.Notes,
+                    Total = o.OrderDetails!.Sum(d => d.Quantity * d.UnitPrice),
+                    ItemCount = o.OrderDetails!.Sum(d => d.Quantity),
+                    Items = o.OrderDetails!.Select(d => new
+                    {
+                        d.ProductId,
+                        ProductName = d.Product!.Name,
+                        d.Quantity,
+                        d.UnitPrice,
+                    })
+                })
+                .ToListAsync();
+
+            return Ok(orders);
         }
 
         // Dựng nội dung HTML email xác nhận đơn hàng
